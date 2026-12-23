@@ -1,0 +1,397 @@
+{
+  "$schema": "./site.schema.json",
+
+  "site": {
+    "title": "Jony Jas, web and app developer",
+    "description": "Portfolio of Jony Jas, an ECE undergrad who builds web and mobile apps and designs their interfaces. Walk the beach to the sea.",
+    "language": "en",
+    "jobTitle": "Web and app developer",
+    "url": ""
+  },
+
+  "beach": {
+    "flood": true,
+    "footprints": true,
+    "crab": true,
+    "gull": true,
+    "sound": true,
+    "stepsCounter": true,
+    "handwriting": "tech",
+    "colors": {}
+  },
+
+  "social": [
+    { "icon": "instagram", "label": "Instagram", "url": "https://www.instagram.com/your-handle" },
+    { "icon": "facebook", "label": "Facebook", "url": "https://www.facebook.com/your-handle" },
+    { "icon": "twitter", "label": "Twitter", "url": "https://twitter.com/your-handle" },
+    { "icon": "github", "label": "GitHub", "url": "https://github.com/your-handle" },
+    { "icon": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/in/your-handle" },
+    { "icon": "mail", "label": "Email", "url": "mailto:you@example.com" }
+  ],
+
+  "sections": [
+    {
+      "id": "home",
+      "type": "hero",
+      "show": true,
+      "nav": "Home",
+      "greeting": "Hello, I’m",
+      "name": "Jony Jas",
+      "intro": "Web and app developer, UI/UX designer, and an ECE undergrad who likes building cool stuff.",
+      "portrait": { "image": "/portrait.webp", "look": "sand", "alt": "Portrait of Jony Jas, carved into the sand" },
+      "actions": [
+        { "label": "My resume", "url": "/resume.pdf", "style": "primary" },
+        { "label": "Take a walk", "url": "#next", "style": "sand" }
+      ],
+      "social": true
+    },
+
+    {
+      "id": "about",
+      "type": "about",
+      "show": true,
+      "nav": false,
+      "title": "About me",
+      "lead": "I am a second-year ECE undergrad, passionate about software and web development, artificial intelligence and graphic design.",
+      "text": "I also have an interest in computer architecture, and I love exploring new tech stacks and using them to build cool stuff."
+    },
+
+    {
+      "id": "achievements",
+      "type": "treasure",
+      "show": true,
+      "nav": "Achievements",
+      "title": "Achievements",
+      "intro": "X marks the spot. Dig one up.",
+      "postcard": "Greetings from my desk",
+      "items": [
+        {
+          "title": "Synfig Studio 2D Animation Hackathon",
+          "meta": "Hackathon",
+          "text": "Say what you animated, who ran it and how it went.",
+          "url": ""
+        },
+        {
+          "title": "Your second find",
+          "meta": "Sample",
+          "text": "A prize, a paper, a talk or a launch. One line is plenty.",
+          "url": ""
+        },
+        {
+          "title": "Still buried",
+          "meta": "Sample",
+          "text": "Leave this spot marked for the next one.",
+          "url": ""
+        }
+      ]
+    },
+
+    {
+      "id": "skills",
+      "type": "skills",
+      "show": true,
+      "nav": false,
+      "title": "Skills",
+      "intro": "Drawn with a stick, used with a keyboard.",
+      "items": [
+        [
+          { "name": "Java", "icon": "java" },
+          { "name": "JavaScript", "icon": "javascript" },
+          { "name": "Go", "icon": "go" },
+          { "name": "Rust", "icon": "rust" },
+          { "name": "Python", "icon": "python" },
+          { "name": "C", "icon": "c" },
+          { "name": "C++", "icon": "cpp" }
+        ],
+        [
+          { "name": "React", "icon": "react" },
+          { "name": "Angular", "icon": "angular" },
+          { "name": "MongoDB", "icon": "mongodb" },
+          { "name": "MySQL", "icon": "mysql" },
+          { "name": "Node.js", "icon": "node" },
+          { "name": "Spring Boot", "icon": "spring" }
+        ],
+        [
+          { "name": "Docker", "icon": "docker" },
+          { "name": "Linux", "icon": "linux" },
+          { "name": "Git", "icon": "git" },
+          { "name": "Kubernetes", "icon": "kubernetes" },
+          { "name": "Google Cloud", "icon": "googlecloud" }
+        ]
+      ]
+    },
+
+    {
+      "id": "background",
+      "type": "background",
+      "show": true,
+      "nav": "Background",
+      "title": "Background",
+      "intro": "Pick a plank and the laptop looks it up.",
+      "prompt": "jony@beach",
+      "items": [
+        {
+          "icon": "cap",
+          "title": "Academic details",
+          "text": "What I study and how it is going.",
+          "command": "open academics",
+          "output": [
+            ["Degree", "Electronics and Communication Engineering"],
+            ["Year", "Second-year undergraduate"],
+            ["College", "Add your college here"],
+            ["Grades", "Add your scores here"]
+          ]
+        },
+        {
+          "icon": "board",
+          "title": "Workshops",
+          "text": "Things I learned outside the timetable.",
+          "command": "open workshops",
+          "output": [
+            ["Sample", "Name of the workshop, year"],
+            ["Sample", "What you built or learned there"]
+          ]
+        },
+        {
+          "icon": "certificate",
+          "title": "Certificates",
+          "text": "Courses I saw through to the end.",
+          "command": "open certificates",
+          "output": [
+            ["Sample", "Course name, issued by, year"],
+            ["Sample", "Course name, issued by, year"]
+          ]
+        },
+        {
+          "icon": "briefcase",
+          "title": "Experience",
+          "text": "Internships, freelance work and clubs.",
+          "command": "open experience",
+          "output": [
+            ["Sample", "Role, company, from and to"],
+            ["Sample", "One line on what you shipped"]
+          ]
+        }
+      ]
+    },
+
+    {
+      "id": "projects",
+      "type": "projects",
+      "show": true,
+      "nav": "Projects",
+      "title": "Projects",
+      "intro": "One board for each thing I have built.",
+      "showFirst": 3,
+      "moreLink": "github",
+      "items": [
+        {
+          "title": "Low Tide",
+          "text": "This beach. Sand and sea drawn live in the browser, with every word coming from one JSON file.",
+          "tags": ["WebGL", "GSAP", "Vite"],
+          "url": "#home",
+          "linkLabel": "Walk it again",
+          "board": "sunset"
+        },
+        {
+          "title": "Project two",
+          "text": "Say what it does in one line, then who it helped.",
+          "tags": ["Sample"],
+          "url": "",
+          "board": "wave"
+        },
+        {
+          "title": "Project three",
+          "text": "The hard part you solved is more interesting than the feature list.",
+          "tags": ["Sample"],
+          "url": "",
+          "board": "classic"
+        },
+        {
+          "title": "Project four",
+          "text": "A weekend build counts too. Say what you wanted to find out.",
+          "tags": ["Sample"],
+          "url": "",
+          "board": "palm"
+        },
+        {
+          "title": "Project five",
+          "text": "Built with others? Name your part in it, then the result.",
+          "tags": ["Sample"],
+          "url": "",
+          "board": "retro"
+        },
+        {
+          "title": "Project six",
+          "text": "Something unfinished is fine here. Say what comes next.",
+          "tags": ["Sample"],
+          "url": "",
+          "board": "reef"
+        }
+      ]
+    },
+
+    {
+      "id": "journey",
+      "type": "journey",
+      "show": true,
+      "nav": false,
+      "title": "The walk so far",
+      "items": [
+        { "when": "First year", "title": "Started my ECE degree", "text": "Circuits by day, code by night." },
+        { "when": "Second year", "title": "Web, apps and interfaces", "text": "Where I am now." },
+        { "when": "Sample", "title": "Your next milestone", "text": "An internship, a launch, a move." },
+        { "when": "Someday", "title": "The sea", "text": "Keep walking, it is close." }
+      ]
+    },
+
+    {
+      "id": "gallery",
+      "type": "gallery",
+      "show": true,
+      "nav": false,
+      "title": "Snapshots",
+      "intro": "Pick one up, they are only photos.",
+      "items": [
+        { "caption": "Low tide", "scene": "tide" },
+        { "caption": "Last light", "scene": "sunset" },
+        { "caption": "Palm watch", "scene": "palm" },
+        { "caption": "Night swim", "scene": "night" },
+        { "caption": "Out at sea", "scene": "boat" }
+      ]
+    },
+
+    {
+      "id": "blog",
+      "type": "blog",
+      "show": true,
+      "nav": "Blog",
+      "title": "Blog posts",
+      "intro": "Postcards from whatever I am learning.",
+      "items": [
+        {
+          "title": "Mastering JavaScript",
+          "date": "2022-02-01",
+          "text": "JavaScript is the most important programming language for web development. You probably don’t know it well enough!",
+          "url": "",
+          "card": "javascript"
+        },
+        {
+          "title": "Sample postcard",
+          "date": "2022-03-01",
+          "text": "Open with the problem you had. The fix can wait until the second paragraph.",
+          "url": "",
+          "card": "lighthouse"
+        },
+        {
+          "title": "Another sample",
+          "date": "2022-04-01",
+          "text": "Three sentences on what surprised you will beat a full tutorial.",
+          "url": "",
+          "card": "waves"
+        }
+      ],
+      "action": { "label": "Visit the blog", "url": "https://example.com/blog" }
+    },
+
+    {
+      "id": "words",
+      "type": "words",
+      "show": true,
+      "nav": false,
+      "title": "Kind words",
+      "intro": "Hold a shell to your ear.",
+      "items": [
+        { "quote": "This is where a teammate’s kind words will go. Ask for two sentences about working with you.", "name": "Sample shell", "role": "Name, role" },
+        { "quote": "A second voice helps. A teacher, a client or someone from the same hackathon team.", "name": "Sample shell", "role": "Name, role" },
+        { "quote": "Short is good. The best ones mention one specific thing you did.", "name": "Sample shell", "role": "Name, role" }
+      ]
+    },
+
+    {
+      "id": "sandpad",
+      "type": "sandpad",
+      "show": true,
+      "nav": false,
+      "title": "Leave a mark",
+      "intro": "Here is the stick. Draw something before the tide comes in.",
+      "clear": "Let the tide in"
+    },
+
+    {
+      "id": "contact",
+      "type": "sea",
+      "show": true,
+      "nav": "Contact",
+      "title": "Say hello",
+      "intro": "You made it to the sea. Put a note in the bottle and I will write back.",
+      "email": "you@example.com",
+      "web3formsKey": "5c40b760-22ec-4d2b-ab87-5125578255c7",
+      "signature": "Made with <3 Jony Jas",
+      "copyright": "© {year} Jony Jas",
+      "social": true
+    }
+  ],
+
+  "labels": {
+    "header": {
+      "skip": "Skip to the content",
+      "map": "Map",
+      "mapTitle": "Where to?",
+      "mapClose": "Fold it up",
+      "sound": "Sound",
+      "calm": "Calm the sea",
+      "step": "step to the sea",
+      "steps": "steps to the sea",
+      "arrived": "steps left, you made it",
+      "stepShort": "step",
+      "stepsShort": "steps"
+    },
+    "links": {
+      "achievement": "See it",
+      "project": "Have a look",
+      "moreProjects": "Show more projects",
+      "more": "Read more",
+      "home": "Back to shore"
+    },
+    "sandpad": {
+      "ideas": "Out of ideas?",
+      "heart": "A heart",
+      "star": "A star",
+      "sun": "A sun"
+    },
+    "form": {
+      "name": "Your name",
+      "email": "Your email",
+      "note": "Your note",
+      "send": "Put it in the bottle",
+      "opensMail": "This opens your mail app with the note written out.",
+      "goesStraight": "It goes straight to my inbox.",
+      "subject": "A note from {name}",
+      "needsName": "Add your name so I know who wrote.",
+      "needsEmail": "Add an email I can answer, like name@example.com.",
+      "needsNote": "The note is still empty.",
+      "oneMissing": "One thing is missing.",
+      "someMissing": "A few things are missing.",
+      "mailOpened": "Your mail app should be open now. Press send there and it is on its way.",
+      "sending": "Rolling up your note.",
+      "sent": "It is in the bottle. Thank you, I will write back.",
+      "sentBack": "The sea sent it back, so your mail app should be open now with the same note. Press send there.",
+      "tooLong": "It is a long one, so only the start fits in there. Copy the whole note and paste it over.",
+      "rescue": "Nothing opened? Write to {email} or {copy}.",
+      "copy": "copy the note",
+      "copied": "Your note is copied.",
+      "failed": "The sea sent it back. Try again in a moment.",
+      "noAddress": "This note has no address yet. Try one of the other links on this page."
+    },
+    "spoken": {
+      "logo": "Back to the start",
+      "menu": "Main",
+      "tags": "Made with",
+      "previousPostcard": "Previous postcard",
+      "nextPostcard": "Next postcard",
+      "sandpad": "An empty patch of sand. Draw on it with a finger, a pen or the mouse.",
+      "heart": "love by"
+    }
+  }
+}

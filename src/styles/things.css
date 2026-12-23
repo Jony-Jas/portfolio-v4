@@ -1,0 +1,69 @@
+/* Objects on the sand: the art, its own soft shadow, and how it sits. */
+.thing { position: relative; display: block; width: calc(var(--w) * var(--unit, 1px)); aspect-ratio: 1 / var(--ratio); }
+.thing svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.thing-shade { color: var(--shade); fill: var(--shade); filter: blur(var(--sb)); opacity: var(--so); transform: translate(var(--sx), var(--sy)); transition: transform var(--dur-3) var(--ease-out), opacity var(--dur-3) var(--ease-out); }
+.thing-art { transition: transform var(--dur-3) var(--ease-back); }
+
+.props { position: absolute; inset: 0; width: min(100%, 1520px); margin-inline: auto; pointer-events: none; }
+.prop { position: absolute; transform: translate(-50%, -50%) rotate(var(--turn)) scale(var(--scale)); }
+.prop[data-lift] { pointer-events: auto; cursor: grab; }
+[data-lift] .thing-shade { will-change: transform; }
+@media (hover: hover) {
+  [data-lift]:hover .thing-art { transform: translate(-4px, -7px) rotate(-3deg); }
+  [data-lift]:hover .thing-shade { transform: translate(calc(var(--sx) * 2.4), calc(var(--sy) * 2.4)); opacity: calc(var(--so) * 0.62); }
+}
+[data-lift]:active { cursor: grabbing; }
+.is-lifted .thing-art { transform: translate(-7px, -17px) scale(1.07) !important; }
+.is-lifted .thing-shade { transform: translate(18px, 26px) !important; opacity: 0.2 !important; }
+
+.cloth { transform-box: fill-box; transform-origin: 0 50%; animation: cloth 2.6s var(--ease-soft) infinite alternate; }
+@keyframes cloth { from { transform: skewY(-2.5deg) scaleX(0.97); } to { transform: skewY(3.5deg) scaleX(1.03); } }
+
+.scene { width: 100%; height: 100%; object-fit: cover; }
+.scene-boat { transform-origin: 145px 240px; animation: bob 4.6s var(--ease-soft) infinite alternate; }
+.scene-beam { transform-origin: 222px 100px; animation: beam 7s linear infinite; }
+.scene-wave { animation: slide 7s var(--ease-soft) infinite alternate; }
+.scene-wave-2 { animation-duration: 5.2s; animation-direction: alternate-reverse; }
+.scene-canopy { transform-origin: 190px 128px; animation: sway 5s var(--ease-soft) infinite alternate; }
+.scene-crab { transform-origin: 322px 330px; animation: nod 0.9s var(--ease-soft) infinite alternate; }
+.scene-look { animation: look 5.4s steps(1) infinite; }
+.scene-claw { animation: tap 0.42s var(--ease-soft) infinite alternate; }
+.scene-claw-r { animation-name: tap-r; animation-delay: -0.21s; }
+@keyframes bob { from { transform: rotate(-3.5deg) translateY(2px); } to { transform: rotate(3deg) translateY(-3px); } }
+@keyframes beam { 0% { transform: rotate(-14deg); opacity: 0.9; } 50% { transform: rotate(12deg); opacity: 0.55; } 100% { transform: rotate(-14deg); opacity: 0.9; } }
+@keyframes slide { from { transform: translateX(-22px); } to { transform: translateX(26px); } }
+@keyframes sway { from { transform: rotate(-1deg); } to { transform: rotate(1.4deg); } }
+@keyframes nod { from { transform: translateY(1.5px); } to { transform: translateY(-1.5px); } }
+@keyframes look { 0%, 100% { transform: none; } 34% { transform: translate(3px, 1px); } 52% { transform: translate(-3px, 1px); } 74% { transform: translate(0, -4px); } }
+@keyframes tap { from { transform: translate(226px, 326px); } to { transform: translate(226px, 318px); } }
+@keyframes tap-r { from { transform: translate(420px, 326px) scale(-1, 1); } to { transform: translate(420px, 318px) scale(-1, 1); } }
+
+/* Pictures only move while someone can see them, and never when the sea is calmed. */
+.is-away .scene *, .is-calm .scene *, .is-calm .cloth, .is-away .thing-art *, .is-calm .postman * { animation-play-state: paused; }
+
+/* Shadows of what is never on screen. */
+.palm { position: absolute; z-index: 2; top: 0; width: min(44%, 620px); height: 520px; pointer-events: none; color: var(--shade); opacity: 0.17; }
+.palm-right { right: 0; }
+.palm-left { left: 0; }
+.palm .frond { position: absolute; left: -10px; top: -250px; width: 600px; height: 460px; overflow: visible; transform-origin: 10px 180px; transform: rotate(var(--a)) scale(var(--k)); filter: blur(4px); will-change: transform; }
+.palm-right .frond { left: calc(100% + 10px); }
+.gull { position: fixed; z-index: var(--z-stick); left: 0; top: 0; width: 270px; height: 270px; pointer-events: none; visibility: hidden; fill: var(--shade); filter: blur(3px); }
+.gull svg { width: 100%; height: 100%; overflow: visible; opacity: 0.24; }
+
+/* The stick that writes. Its tip is the origin, so moving it means moving the point that digs. */
+.sticks { position: fixed; z-index: var(--z-stick); left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
+.sticks .thing { position: absolute; left: -5px; top: -150px; transform-origin: 5px 150px; visibility: hidden; will-change: transform; }
+
+/* The crab */
+.crab { position: fixed; z-index: var(--z-crab); left: 0; top: 0; --size: 122px; width: var(--size); height: var(--size); margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2); pointer-events: none; visibility: hidden; will-change: transform; }
+.crab-svg { width: 100%; height: 100%; overflow: visible; }
+.crab-zzz { opacity: 0; }
+.crab-zzz.is-on path { animation: doze 2.8s var(--ease-soft) infinite; }
+.crab-zzz.is-on { opacity: 1; }
+.crab-zzz.is-on path:last-child { animation-delay: 0.7s; }
+@keyframes doze { 0% { transform: translate(-6px, 8px) scale(0.7); opacity: 0; } 30% { opacity: 1; } 100% { transform: translate(8px, -12px) scale(1.1); opacity: 0; } }
+@media (max-width: 760px) {
+  .crab { --size: 78px; }
+  .palm { width: 60%; height: 380px; }
+  .palm .frond { width: 380px; height: 291px; top: -160px; transform-origin: 6px 114px; }
+}

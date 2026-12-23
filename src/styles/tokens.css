@@ -1,0 +1,107 @@
+/* Every colour, face, size and speed on the beach. Override the colours from site.json under beach.colors. */
+:root {
+  /* sand: read by the sand renderer as well as by CSS */
+  --sand: #ead5a8;
+  --sand-light: #f3e2bd;
+  --sand-dark: #e2cb9f;
+  --sand-deep: #cfae78;
+  --damp: #9c7b5c;
+  --shade: #5b3714;
+
+  /* sea: read by the sea renderer */
+  --film: #cdeede;
+  --shallow: #92dfd3;
+  --mid: #4cc6c8;
+  --deep: #1b9fb3;
+  --foam: #fffdf6;
+
+  /* ink and paper */
+  --ink: #38281a;
+  --ink-2: #5b442f;
+  --cream: #fff6e2;
+  --parchment: #f7e6bd;
+  --navy: #14233f;
+
+  /* things people bring to the beach */
+  --coral: #ef5450;
+  --coral-light: #ff8b73;
+  --coral-deep: #c5333f;
+  --sun: #ffc543;
+  --sun-light: #ffe08a;
+  --sun-deep: #e8952a;
+  --lagoon: #2bb0bb;
+  --lagoon-light: #93e0d8;
+  --lagoon-deep: #0f7488;
+  --pink: #f8a9b9;
+  --pink-light: #ffd3da;
+  --pink-deep: #db6f8b;
+  --wood: #b98753;
+  --wood-light: #ecd0a4;
+  --wood-deep: #7d5430;
+  --leaf: #4a9f6c;
+  --leaf-light: #9ad09a;
+  --leaf-deep: #25694d;
+  --stone: #a9b0ad;
+  --stone-deep: #727a7a;
+  --focus: var(--navy);
+
+  /* faces: the stick hand is drawn, not typed, so it has no font here */
+  --font-print: 'Shrikhand', 'Cooper Black', Georgia, serif;
+  --font-text: 'Anek Latin', 'Anek Fallback', system-ui, sans-serif;
+  --font-code: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  --weight-text: 500;
+  --weight-strong: 700; /* the third weight is the 400 of the printed letters */
+
+  /* sizes */
+  --text-s: 1rem;
+  --text-m: 1.1875rem;
+  --text-l: clamp(1.25rem, 0.5vw + 1.1rem, 1.5rem);
+  --text-lead: clamp(1.625rem, 2.3vw + 0.6rem, 2.75rem);
+  --text-title: clamp(1.375rem, 0.7vw + 1.1rem, 1.75rem);
+  --text-print: clamp(1.75rem, 2.4vw + 0.8rem, 3.5rem);
+  --text-heading: clamp(3.25rem, 6.6vw, 6.25rem);
+
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+  --column-gap: clamp(40px, 6.4vw, 96px); /* between two columns, everywhere */
+  --nudge: 3px; /* Anek Latin sits high in its line, this centres it */
+  --notch: max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)); /* on a phone held sideways */
+  --gutter: max(var(--notch), clamp(20px, 5.6vw, 88px));
+  --container: 1320px;
+  --lane: 70px; /* where the footprints go on narrow screens */
+  --section-gap: clamp(88px, 13svh, 150px);
+
+  --radius-s: 6px;
+  --radius-m: 14px;
+  --radius-pebble: 26px 22px 28px 20px / 22px 27px 21px 26px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-back: cubic-bezier(0.34, 1.5, 0.5, 1);
+  --ease-soft: cubic-bezier(0.45, 0, 0.2, 1);
+  --dur-1: 140ms;
+  --dur-2: 260ms;
+  --dur-3: 520ms;
+
+  /* how far you scroll while the wave comes in, and while it leaves */
+  --flood: 135svh;
+  --ebb: 95svh;
+
+  --z-page: 1;
+  --z-sea: 2;
+  --z-float: 3;
+  --z-stick: 4;
+  --z-crab: 5;
+  --z-bar: 6;
+
+  color-scheme: light;
+}
+@media (max-width: 1000px) { :root { --section-gap: clamp(76px, 10svh, 120px); } }
+@media (max-width: 760px) { :root { --flood: 112svh; --ebb: 76svh; --lane: 58px; } }

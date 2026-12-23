@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#ecd6a9">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <!--head-->
+    <script>
+      // Drawings stay hidden until the sand is ready to carve them. If it never is, they show as plain lines.
+      (function (root) {
+        root.classList.add('js');
+        if (window.WebGL2RenderingContext && !matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('flows');
+        setTimeout(function () {
+          if (window.beachReady) return;
+          root.classList.remove('flows');
+          root.classList.add('flat');
+        }, 5000);
+      })(document.documentElement);
+    </script>
+    <link rel="stylesheet" href="/src/styles/main.css">
+  </head>
+  <body>
+    <!--beach-->
+    <script type="module" src="/src/client/main.js"></script>
+  </body>
+</html>

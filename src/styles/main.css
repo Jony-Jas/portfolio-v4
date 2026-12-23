@@ -1,0 +1,21 @@
+/* Hallmark · shape: The Walk (a cover the tide washes away, then one beach walked down to the sea) · genre: playful · theme: custom · job: hire · idea: "Everything Jony made is drawn in the sand with a stick, everything else is lying on the beach, and the tide turns the page" · vibe: "barefoot, sunny, handmade, a little mischievous"
+ * paper: oklch(88% 0.055 88) · accent: oklch(56% 0.18 22) · display: single-stroke stick lettering, Shrikhand for printed things · body: Anek Latin · hero: a name written with a stick and a portrait carved into wet sand at the tideline · nav: logo and links loose on the sand, a map for the rest · footer: a drifting board broken in two, the copyright cut into one half and the way back to the shore into the other · imagery: drawn beach objects and a live sand and sea simulation · signature: scroll and the sea comes in to turn the page
+ * axes: sand/stick/coral · posture: Full palette · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R3 V5 · weakest: R, a beach invites clutter; every object either carries content, reacts, or gets washed away by the wave */
+/* Hallmark · waive 80 · umbrella, towel, shells and boards are original SVG art made for this page · the brief asks for a beach with drawn things lying on it, so the drawings are the material */
+/* Hallmark · waive 47c · planks, boards and postcards carry the real section content · the brief pictures the content as things found while walking, not as interface panels */
+/* Hallmark · waive 38ii · Shrikhand is a true italic by design and is set on every printed object · signs, boards and postcards on a beach are lettered this way */
+/* Hallmark · waive 3 · nineteen skill icons are strokes dug into the sand, in rows of seven, six and five · the brief asks for icons drawn with a stick, so the icon is the content and the name its label */
+/* Hallmark · waive 39b · the control is the X in the sand together with its title, 92px so a thumb can dig · it opens a find, it is not a toolbar button */
+/* Hallmark · answered F20 · three shells lie in one row, the middle one a little lower down the beach */
+/* Hallmark · dismissed 59 · the brief lists these pages and asks for more to grow into; each one has a show switch in site.json */
+/* Hallmark · answered F15 · every section uses --column-gap; the two 24px gaps are inside one milestone and inside the form */
+/* Hallmark · dismissed 11 · the figure is the whole photo print, picked up by hand; the picture inside it does not move */
+@import url("./fonts.css");
+@import url("./tokens.css");
+@import url("./base.css");
+@import url("./things.css");
+@import url("./bar.css");
+@import url("./cover.css");
+@import url("./walk.css");
+@import url("./sea.css");

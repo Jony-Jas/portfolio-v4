@@ -1,0 +1,40 @@
+[
+ {
+  "shape": "The Walk",
+  "theme": "custom",
+  "genre": "playful",
+  "axes": "sand/stick/coral",
+  "hero": "a name written with a stick and a portrait carved into wet sand at the tideline",
+  "nav": "logo and links loose on the sand, a map for the rest",
+  "footer": "a drifting board broken in two, the copyright cut into one half and the way back to the shore into the other",
+  "imagery": "drawn beach objects and a live sand and sea simulation",
+  "photos": [],
+  "entry": "the stick writes the name, then the tide",
+  "fingerprint": "footprints between the sections, step counter to the sea",
+  "sections": [
+   "cover",
+   "about",
+   "achievements",
+   "skills",
+   "background",
+   "projects",
+   "journey",
+   "gallery",
+   "blog",
+   "words",
+   "sandpad",
+   "contact"
+  ],
+  "signature": "scroll and the sea floods the page",
+  "waived": [
+   "80",
+   "47c",
+   "38ii",
+   "3",
+   "39b"
+  ],
+  "prompt": "beach portfolio from four mockups: waves flood the page, a crab follows the pointer, footprints, sand drawings, JSON content",
+  "date": "2026-12-22",
+  "mode": "build"
+ }
+]

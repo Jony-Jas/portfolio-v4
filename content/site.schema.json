@@ -1,0 +1,2177 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Everything on the beach",
+  "description": "Hover any key in site.json to see what it does.",
+  "type": "object",
+  "required": [
+    "sections"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "site": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "The name in the browser tab and in search results."
+        },
+        "description": {
+          "type": "string",
+          "description": "One or two sentences for search results and shared links."
+        },
+        "language": {
+          "type": "string",
+          "description": "The language of your texts, like \"en\" or \"fr\". The stick writes the Latin alphabet, accents included."
+        },
+        "jobTitle": {
+          "type": "string",
+          "description": "What you do, in a few words. Search engines read it, visitors do not see it."
+        },
+        "url": {
+          "type": "string",
+          "description": "The address of your site once it is online, like \"https://jony.dev\". It turns on the canonical link, the sitemap and the picture for shared links."
+        }
+      },
+      "description": "What search engines and shared links say."
+    },
+    "beach": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "flood": {
+          "type": "boolean",
+          "description": "The wave that turns the first page.",
+          "default": true
+        },
+        "footprints": {
+          "type": "boolean",
+          "description": "Footprints while you scroll.",
+          "default": true
+        },
+        "crab": {
+          "type": "boolean",
+          "description": "The crab that follows the pointer.",
+          "default": true
+        },
+        "gull": {
+          "type": "boolean",
+          "description": "The shadow of a gull that flies over now and then.",
+          "default": true
+        },
+        "sound": {
+          "type": "boolean",
+          "description": "The sound button. The sound itself always starts switched off.",
+          "default": true
+        },
+        "stepsCounter": {
+          "type": "boolean",
+          "description": "\"42 steps to the sea\" in the header.",
+          "default": true
+        },
+        "handwriting": {
+          "enum": [
+            "tech",
+            "elfin",
+            "script"
+          ],
+          "default": "tech",
+          "description": "The hand that writes the headings. \"tech\" is neat, \"elfin\" is playful, \"script\" is joined up."
+        },
+        "colors": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sand": {
+              "type": "string",
+              "default": "#ead5a8",
+              "description": "The sand itself."
+            },
+            "sandLight": {
+              "type": "string",
+              "default": "#f3e2bd",
+              "description": "Where the sun hits it."
+            },
+            "sandDark": {
+              "type": "string",
+              "default": "#e2cb9f",
+              "description": "Its darker patches."
+            },
+            "sandDeep": {
+              "type": "string",
+              "default": "#cfae78",
+              "description": "The deep tone in the corners."
+            },
+            "damp": {
+              "type": "string",
+              "default": "#9c7b5c",
+              "description": "Wet sand."
+            },
+            "shade": {
+              "type": "string",
+              "default": "#5b3714",
+              "description": "Shadows and the bottom of every groove."
+            },
+            "film": {
+              "type": "string",
+              "default": "#cdeede",
+              "description": "The thinnest water."
+            },
+            "shallow": {
+              "type": "string",
+              "default": "#92dfd3",
+              "description": "Shallow water."
+            },
+            "mid": {
+              "type": "string",
+              "default": "#4cc6c8",
+              "description": "Deeper water."
+            },
+            "deep": {
+              "type": "string",
+              "default": "#1b9fb3",
+              "description": "The deepest water."
+            },
+            "foam": {
+              "type": "string",
+              "default": "#fffdf6",
+              "description": "Foam."
+            },
+            "ink": {
+              "type": "string",
+              "default": "#38281a",
+              "description": "Text."
+            },
+            "ink2": {
+              "type": "string",
+              "default": "#5b442f"
+            },
+            "cream": {
+              "type": "string",
+              "default": "#fff6e2",
+              "description": "Paper."
+            },
+            "parchment": {
+              "type": "string",
+              "default": "#f7e6bd"
+            },
+            "navy": {
+              "type": "string",
+              "default": "#14233f"
+            },
+            "coral": {
+              "type": "string",
+              "default": "#ef5450",
+              "description": "The crab, the umbrella and the towel."
+            },
+            "coralLight": {
+              "type": "string",
+              "default": "#ff8b73"
+            },
+            "coralDeep": {
+              "type": "string",
+              "default": "#c5333f",
+              "description": "Buttons. Keep it dark enough for white letters."
+            },
+            "sun": {
+              "type": "string",
+              "default": "#ffc543"
+            },
+            "sunLight": {
+              "type": "string",
+              "default": "#ffe08a"
+            },
+            "sunDeep": {
+              "type": "string",
+              "default": "#e8952a"
+            },
+            "lagoon": {
+              "type": "string",
+              "default": "#2bb0bb"
+            },
+            "lagoonLight": {
+              "type": "string",
+              "default": "#93e0d8"
+            },
+            "lagoonDeep": {
+              "type": "string",
+              "default": "#0f7488"
+            },
+            "pink": {
+              "type": "string",
+              "default": "#f8a9b9"
+            },
+            "pinkLight": {
+              "type": "string",
+              "default": "#ffd3da"
+            },
+            "pinkDeep": {
+              "type": "string",
+              "default": "#db6f8b"
+            },
+            "wood": {
+              "type": "string",
+              "default": "#b98753"
+            },
+            "woodLight": {
+              "type": "string",
+              "default": "#ecd0a4"
+            },
+            "woodDeep": {
+              "type": "string",
+              "default": "#7d5430"
+            },
+            "leaf": {
+              "type": "string",
+              "default": "#4a9f6c"
+            },
+            "leafLight": {
+              "type": "string",
+              "default": "#9ad09a"
+            },
+            "leafDeep": {
+              "type": "string",
+              "default": "#25694d"
+            },
+            "stone": {
+              "type": "string",
+              "default": "#a9b0ad"
+            },
+            "stoneDeep": {
+              "type": "string",
+              "default": "#727a7a"
+            }
+          },
+          "description": "Your own colours, like { \"sand\": \"#f0cfc0\", \"deep\": \"#5d4bb0\" }. Leave out what may stay."
+        }
+      },
+      "description": "What happens on the beach."
+    },
+    "social": {
+      "type": "array",
+      "description": "Shown on the cover and at the sea.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "icon": {
+            "description": "A drawing from content/drawings.",
+            "anyOf": [
+              {
+                "enum": [
+                  "instagram",
+                  "facebook",
+                  "twitter",
+                  "x",
+                  "github",
+                  "linkedin",
+                  "mail",
+                  "youtube",
+                  "medium",
+                  "dribbble",
+                  "behance",
+                  "whatsapp",
+                  "globe"
+                ]
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "label": {
+            "type": "string",
+            "description": "What a screen reader says, and what shows on hover."
+          },
+          "url": {
+            "type": "string",
+            "description": "\"https://…\", or \"mailto:you@…\" for an address."
+          }
+        },
+        "required": [
+          "icon",
+          "label",
+          "url"
+        ]
+      }
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "description": "The pages, in the order of the walk. Move, copy, hide or delete them.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "type"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Its address on the page: \"projects\" becomes #projects. Letters, numbers and dashes. Every section needs its own.",
+            "pattern": "^[A-Za-z][\\w-]*$"
+          },
+          "type": {
+            "description": "Which kind of page this is.",
+            "enum": [
+              "hero",
+              "about",
+              "treasure",
+              "skills",
+              "background",
+              "projects",
+              "journey",
+              "gallery",
+              "blog",
+              "words",
+              "sandpad",
+              "text",
+              "sea"
+            ]
+          },
+          "show": {
+            "type": "boolean",
+            "description": "false hides the section everywhere: page, menu and map. Nothing is lost, switch it back on whenever you like.",
+            "default": true
+          },
+          "nav": {
+            "description": "The word in the menu, or false to leave it out. It is always on the map.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "const": false
+              }
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "hero"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "description": "The cover. Always first.",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Its address on the page: \"projects\" becomes #projects. Letters, numbers and dashes. Every section needs its own.",
+                  "pattern": "^[A-Za-z][\\w-]*$"
+                },
+                "type": {
+                  "description": "Which kind of page this is.",
+                  "enum": [
+                    "hero",
+                    "about",
+                    "treasure",
+                    "skills",
+                    "background",
+                    "projects",
+                    "journey",
+                    "gallery",
+                    "blog",
+                    "words",
+                    "sandpad",
+                    "text",
+                    "sea"
+                  ]
+                },
+                "show": {
+                  "type": "boolean",
+                  "description": "false hides the section everywhere: page, menu and map. Nothing is lost, switch it back on whenever you like.",
+                  "default": true
+                },
+                "nav": {
+                  "description": "The word in the menu, or false to leave it out. It is always on the map.",
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "const": false
+                    }
+                  ]
+                },
+                "greeting": {
+                  "type": "string",
+                  "description": "Written above the name."
+                },
+                "name": {
+                  "type": "string",
+                  "description": "Your name. It is written in one line, however long it is."
+                },
+                "intro": {
+                  "type": "string",
+                  "description": "One sentence about you."
+                },
+                "portrait": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "drawing": {
+                      "description": "A line drawing from content/drawings, drawn in the sand with a stick.",
+                      "anyOf": [
+                        {
+                          "enum": [
+                            "portrait.svg"
+                          ]
+                        },
+                        {
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "image": {
+                      "type": "string",
+                      "description": "A square picture from the public folder, like \"/portrait.webp\". It takes the place of the drawing."
+                    },
+                    "look": {
+                      "enum": [
+                        "sand",
+                        "photo"
+                      ],
+                      "default": "sand",
+                      "description": "\"sand\" presses the picture into the beach, which suits a sand carving lit from the top left. \"photo\" shows it as it is, in a white frame."
+                    },
+                    "alt": {
+                      "type": "string",
+                      "description": "What the picture shows, for people who cannot see it."
+                    }
+                  },
+                  "description": "Your picture."
+                },
+                "actions": {
+                  "type": "array",
+                  "description": "The buttons on the cover.",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "description": "The words on the button."
+                      },
+                      "url": {
+                        "type": "string",
+                        "description": "Where it leads. \"https://…\", \"mailto:…\", \"#section-id\", or \"/file.pdf\" for a file in the public folder. Leave it empty for no link."
+                      },
+                      "style": {
+                        "enum": [
+                          "primary",
+                          "sand"
+                        ],
+                        "description": "\"primary\" is the red button, \"sand\" is plain words with a line in the sand."
+                      }
+                    },
+                    "required": [
+                      "label",
+                      "url"
+                    ],
+                    "description": "A button on the cover. \"#next\" leads to the first page of the walk."
+                  }
+                },
+                "social": {
+                  "type": "boolean",
+                  "description": "Show the social links here.",
+                  "default": true
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "name"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "about"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "description": "What the first wave leaves behind.",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Its address on the page: \"projects\" becomes #projects. Letters, numbers and dashes. Every section needs its own.",
+                  "pattern": "^[A-Za-z][\\w-]*$"
+                },
+                "type": {
+                  "description": "Which kind of page this is.",
+                  "enum": [
+                    "hero",
+                    "about",
+                    "treasure",
+                    "skills",
+                    "background",
+                    "projects",
+                    "journey",
+                    "gallery",
+                    "blog",
+                    "words",
+                    "sandpad",
+                    "text",
+                    "sea"
+                  ]
+                },
+                "show": {
+                  "type": "boolean",
+                  "description": "false hides the section everywhere: page, menu and map. Nothing is lost, switch it back on whenever you like.",
+                  "default": true
+                },
+                "nav": {
+                  "description": "The word in the menu, or false to leave it out. It is always on the map.",
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "const": false
+                    }
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "description": "The heading, written in the sand with a stick."
+                },
+                "lead": {
+                  "type": "string",
+                  "description": "Large, bold text."
+                },
+                "text": {
+                  "description": "Normal text. An empty line (\\n\\n) starts a new paragraph, and a list of texts works too.",
+                  "type": [
+                    "string",
+                    "array"
+                  ],
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "title"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "treasure"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "description": "Achievements, buried under an X.",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Its address on the page: \"projects\" becomes #projects. Letters, numbers and dashes. Every section needs its own.",
+                  "pattern": "^[A-Za-z][\\w-]*$"
+                },
+                "type": {
+                  "description": "Which kind of page this is.",
+                  "enum": [
+                    "hero",
+                    "about",
+                    "treasure",
+                    "skills",
+                    "background",
+                    "projects",
+                    "journey",
+                    "gallery",
+                    "blog",
+                    "words",
+                    "sandpad",
+                    "text",
+                    "sea"
+                  ]
+                },
+                "show": {
+                  "type": "boolean",
+                  "description": "false hides the section everywhere: page, menu and map. Nothing is lost, switch it back on whenever you like.",
+                  "default": true
+                },
+                "nav": {
+                  "description": "The word in the menu, or false to leave it out. It is always on the map.",
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "const": false
+                    }
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "description": "The heading, written in the sand with a stick."
+                },
+                "intro": {
+                  "type": "string",
+                  "description": "One short sentence next to the heading."
+                },
+                "postcard": {
+                  "type": "string",
+                  "description": "The words printed on the big postcard."
+                },
+                "image": {
+                  "type": "string",
+                  "description": "Your own picture for the postcard, like \"/photos/desk.jpg\"."
+                },
+                "imageAlt": {
+                  "type": "string",
+                  "description": "What that picture shows."
+                },
+                "items": {
+                  "type": "array",
+                  "description": "One X in the sand for each.",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "title": {
+                        "type": "string",
+                        "description": "What you won or finished."
+                      },
+                      "text": {
+                        "type": "string",
+                        "description": "One line about it."
+                      },
+                      "meta": {
+                        "type": "string",
+                        "description": "Small bold text below, like the year."
+                      },
+                      "url": {
+                        "type": "string",
+                        "description": "Where it leads. \"https://…\", \"mailto:…\", \"#section-id\", or \"/file.pdf\" for a file in the public folder. Leave it empty for no link."
+                      },
+                      "linkLabel": {
+                        "type": "string",
+                        "description": "The words of the link."
+                      }
+                    },
+                    "required": [
+                      "title"
+                    ]
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "title"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "skills"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "description": "Icons drawn with a stick.",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Its address on the page: \"projects\" becomes #projects. Letters, numbers and dashes. Every section needs its own.",
+                  "pattern": "^[A-Za-z][\\w-]*$"
+                },
+                "type": {
+                  "description": "Which kind of page this is.",
+                  "enum": [
+                    "hero",
+                    "about",
+                    "treasure",
+                    "skills",
+                    "background",
+                    "projects",
+                    "journey",
+                    "gallery",
+                    "blog",
+                    "words",
+                    "sandpad",
+                    "text",
+                    "sea"
+                  ]
+                },
+                "show": {
+                  "type": "boolean",
+                  "description": "false hides the section everywhere: page, menu and map. Nothing is lost, switch it back on whenever you like.",
+                  "default": true
+                },
+                "nav": {
+                  "description": "The word in the menu, or false to leave it out. It is always on the map.",
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "const": false
+                    }
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "description": "The heading, written in the sand with a stick."
+                },
+                "intro": {
+                  "type": "string",
+                  "description": "One short sentence next to the heading."
+                },
+                "items": {
+                  "type": "array",
+                  "description": "Your skills. A list inside the list is one line, so you decide where a line ends. Without inner lists they arrange themselves.",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "description": "The word below the icon."
+                          },
+                          "icon": {
+                            "description": "A drawing from content/drawings, without \".svg\". A name without a drawing gets its initials in a ring.",
+                            "anyOf": [
+                              {
+                                "enum": [
+                                  "android",
+                                  "angular",
+                                  "behance",
+                                  "board",
+                                  "book",
+                                  "bootstrap",
+                                  "briefcase",
+                                  "c",
+                                  "cap",
+                                  "certificate",
+                                  "cpp",
+                                  "css",
+                                  "database",
+                                  "docker",
+                                  "dribbble",
+                                  "facebook",
+                                  "figma",
+                                  "flutter",
+                                  "git",
+                                  "github",
+                                  "globe",
+                                  "go",
+                                  "googlecloud",
+                                  "heart",
+                                  "html",
+                                  "instagram",
+                                  "java",
+                                  "javascript",
+                                  "kubernetes",
+                                  "linkedin",
+                                  "linux",
+                                  "mail",
+                                  "matlab",
+                                  "medium",
+                                  "mongodb",
+                                  "mysql",
+                                  "node",
+                                  "office",
+                                  "phone",
+                                  "photoshop",
+                                  "python",
+                                  "react",
+                                  "rust",
+                                  "spring",
+                                  "star",
+                                  "sun",
+                                  "tailwind",
+                                  "twitter",
+                                  "typescript",
+                                  "whatsapp",
+                                  "x",
+                                  "xd",
+                                  "youtube"
+                                ]
+                              },
+                              {
+                                "type": "string"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "name"
+                        ]
+                      },
+                      {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "description": "The word below the icon."
+                            },
+                            "icon": {
+                              "description": "A drawing from content/drawings, without \".svg\". A name without a drawing gets its initials in a ring.",
+                              "anyOf": [
+                                {
+                                  "enum": [
+                                    "android",
+                                    "angular",
+                                    "behance",
+                                    "board",
+                                    "book",
+                                    "bootstrap",
+                                    "briefcase",
+                                    "c",
+                                    "cap",
+                                    "certificate",
+                                    "cpp",
+                                    "css",
+                                    "database",
+                                    "docker",
+                                    "dribbble",
+                                    "facebook",
+                                    "figma",
+                                    "flutter",
+                                    "git",
+                                    "github",
+                                    "globe",
+                                    "go",
+                                    "googlecloud",
+                                    "heart",
+                                    "html",
+                                    "instagram",
+                                    "java",
+                                    "javascript",
+                                    "kubernetes",
+                                    "linkedin",
+                                    "linux",
+                                    "mail",
+                                    "matlab",
+                                    "medium",
+                                    "mongodb",
+                                    "mysql",
+                                    "node",
+                                    "office",
+                                    "phone",
+                                    "photoshop",
+                                    "python",
+                                    "react",
+                                    "rust",
+                                    "spring",
+                                    "star",
+                                    "sun",
+                                    "tailwind",
+                                    "twitter",
+                                    "typescript",
+                                    "whatsapp",
+                                    "x",
+                                    "xd",
+                                    "youtube"
+                                  ]
+                                },
+                                {
+                                  "type": "string"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "name"
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "title"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "background"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "description": "Planks that open something on a laptop.",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Its address on the page: \"projects\" becomes #projects. Letters, numbers and dashes. Every section needs its own.",
+                  "pattern": "^[A-Za-z][\\w-]*$"
+                },
+                "type": {
+                  "description": "Which kind of page this is.",
+                  "enum": [
+                    "hero",
+                    "about",
+                    "treasure",
+                    "skills",
+                    "background",
+                    "projects",
+                    "journey",
+                    "gallery",
+                    "blog",
+                    "words",
+                    "sandpad",
+                    "text",
+                    "sea"
+                  ]
+                },
+                "show": {
+                  "type": "boolean",
+                  "description": "false hides the section everywhere: page, menu and map. Nothing is lost, switch it back on whenever you like.",
+                  "default": true
+                },
+                "nav": {
+                  "description": "The word in the menu, or false to leave it out. It is always on the map.",
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "const": false
+                    }
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "description": "The heading, written in the sand with a stick."
+                },
+                "intro": {
+                  "type": "string",
+                  "description": "One short sentence next to the heading."
+                },
+                "prompt": {
+                  "type": "string",
+                  "description": "The start of every line on the laptop, like \"jony@beach\"."
+                },
+                "items": {
+                  "type": "array",
+                  "description": "Four planks fit next to the laptop.",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "icon": {
+                        "description": "A drawing from content/drawings.",
+                        "anyOf": [
+                          {
+                            "enum": [
+                              "cap",
+                              "board",
+                              "certificate",
+                              "briefcase",
+                              "book",
+                              "globe",
+                              "phone",
+                              "heart",
+                              "star"
+                            ]
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "title": {
+                        "type": "string",
+                        "description": "Up to about 18 characters."
+                      },
+                      "text": {
+                        "type": "string",
+                        "description": "Up to about 42 characters."
+                      },
+                      "command": {
+                        "type": "string",
+                        "description": "What gets typed on the laptop."
+                      },
+                      "output": {
+                        "type": "array",
+                        "description": "The answer. [\"Label\", \"Text\"] or just \"Text\".",
+                        "items": {
+                          "anyOf": [
+                            {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            },
+                            {
+                              "type": "string"
+                            }
+                          ]
+                        }
+                      },
+                      "url": {
+                        "type": "string",
+                        "description": "Where it leads. \"https://…\", \"mailto:…\", \"#section-id\", or \"/file.pdf\" for a file in the public folder. Leave it empty for no link."
+                      },
+                      "linkLabel": {
+                        "type": "string",
+                        "description": "The words of the link."
+                      }
+                    },
+                    "required": [
+                      "title"
+                    ]
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "title"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "projects"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "description": "One surfboard for each project.",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Its address on the page: \"projects\" becomes #projects. Letters, numbers and dashes. Every section needs its own.",
+                  "pattern": "^[A-Za-z][\\w-]*$"
+                },
+                "type": {
+                  "description": "Which kind of page this is.",
+                  "enum": [
+                    "hero",
+                    "about",
+                    "treasure",
+                    "skills",
+                    "background",
+                    "projects",
+                    "journey",
+                    "gallery",
+                    "blog",
+                    "words",
+                    "sandpad",
+                    "text",
+                    "sea"
+                  ]
+                },
+                "show": {
+                  "type": "boolean",
+                  "description": "false hides the section everywhere: page, menu and map. Nothing is lost, switch it back on whenever you like.",
+                  "default": true
+                },
+                "nav": {
+                  "description": "The word in the menu, or false to leave it out. It is always on the map.",
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "const": false
+                    }
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "description": "The heading, written in the sand with a stick."
+                },
+                "intro": {
+                  "type": "string",
+                  "description": "One short sentence next to the heading."
+                },
+                "showFirst": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 6,
+                  "default": 3,
+                  "description": "How many boards lie on the beach, from 1 to 6. The first ones in the list are shown, the others wait here and stay off the page."
+                },
+                "moreLink": {
+                  "type": "string",
+                  "default": "github",
+                  "description": "Where the button under the boards leads. \"github\" takes the address of that link from \"social\". A full address works as well. Leave it empty for no button."
+                },
+                "items": {
+                  "type": "array",
+                  "description": "Your projects, best one first.",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "title": {
+                        "type": "string",
+                        "description": "Up to about 36 characters."
+                      },
+                      "text": {
+                        "type": "string",
+                        "description": "What it does and who it helps. Up to about 130 characters."
+                      },
+                      "tags": {
+                        "type": "array",
+                        "description": "What it is made with. Up to four short words.",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "url": {
+                        "type": "string",
+                        "description": "Where it leads. \"https://…\", \"mailto:…\", \"#section-id\", or \"/file.pdf\" for a file in the public folder. Leave it empty for no link."
+                      },
+                      "linkLabel": {
+                        "type": "string",
+                        "description": "The words of the link."
+                      },
+                      "board": {
+                        "enum": [
+                          "sunset",
+                          "wave",
+                          "classic",
+                          "palm",
+                          "retro",
+                          "reef"
+                        ],
+                        "description": "The pattern on the board. Leave it out and the boards take turns."
+                      }
+                    },
+                    "required": [
+                      "title"
+                    ]
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "title"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "journey"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "description": "Flags along the footprints.",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Its address on the page: \"projects\" becomes #projects. Letters, numbers and dashes. Every section needs its own.",
+                  "pattern": "^[A-Za-z][\\w-]*$"
+                },
+                "type": {
+                  "description": "Which kind of page this is.",
+                  "enum": [
+                    "hero",
+                    "about",
+                    "treasure",
+                    "skills",
+                    "background",
+                    "projects",
+                    "journey",
+                    "gallery",
+                    "blog",
+                    "words",
+                    "sandpad",
+                    "text",
+                    "sea"
+                  ]
+                },
+                "show": {
+                  "type": "boolean",
+                  "description": "false hides the section everywhere: page, menu and map. Nothing is lost, switch it back on whenever you like.",
+                  "default": true
+                },
+                "nav": {
+                  "description": "The word in the menu, or false to leave it out. It is always on the map.",
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "const": false
+                    }
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "description": "The heading, written in the sand with a stick."
+                },
+                "intro": {
+                  "type": "string",
+                  "description": "One short sentence next to the heading."
+                },
+                "items": {
+                  "type": "array",
+                  "description": "From the first step to where you are now.",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "when": {
+                        "type": "string",
+                        "description": "A year or a season."
+                      },
+                      "title": {
+                        "type": "string",
+                        "description": "What happened."
+                      },
+                      "text": {
+                        "type": "string",
+                        "description": "One line about it."
+                      }
+                    },
+                    "required": [
+                      "title"
+                    ]
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "title"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "gallery"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "description": "Photos to pick up and throw around.",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Its address on the page: \"projects\" becomes #projects. Letters, numbers and dashes. Every section needs its own.",
+                  "pattern": "^[A-Za-z][\\w-]*$"
+                },
+                "type": {
+                  "description": "Which kind of page this is.",
+                  "enum": [
+                    "hero",
+                    "about",
+                    "treasure",
+                    "skills",
+                    "background",
+                    "projects",
+                    "journey",
+                    "gallery",
+                    "blog",
+                    "words",
+                    "sandpad",
+                    "text",
+                    "sea"
+                  ]
+                },
+                "show": {
+                  "type": "boolean",
+                  "description": "false hides the section everywhere: page, menu and map. Nothing is lost, switch it back on whenever you like.",
+                  "default": true
+                },
+                "nav": {
+                  "description": "The word in the menu, or false to leave it out. It is always on the map.",
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "const": false
+                    }
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "description": "The heading, written in the sand with a stick."
+                },
+                "intro": {
+                  "type": "string",
+                  "description": "One short sentence next to the heading."
+                },
+                "items": {
+                  "type": "array",
+                  "description": "Up to eight lie well.",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "image": {
+                        "type": "string",
+                        "description": "Your photo from the public folder, like \"/photos/goa.jpg\". Square ones fit best."
+                      },
+                      "alt": {
+                        "type": "string",
+                        "description": "What the photo shows, for people who cannot see it."
+                      },
+                      "caption": {
+                        "type": "string",
+                        "description": "Written below it with a pen. Up to about 14 characters."
+                      },
+                      "scene": {
+                        "enum": [
+                          "tide",
+                          "sunset",
+                          "palm",
+                          "night",
+                          "boat",
+                          "javascript",
+                          "lighthouse",
+                          "waves",
+                          "desk"
+                        ],
+                        "description": "A drawn picture, for as long as you have no photo."
+                      }
+                    },
+                    "required": [
+                      "caption"
+                    ]
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "title"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "blog"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "description": "Blog posts as postcards.",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Its address on the page: \"projects\" becomes #projects. Letters, numbers and dashes. Every section needs its own.",
+                  "pattern": "^[A-Za-z][\\w-]*$"
+                },
+                "type": {
+                  "description": "Which kind of page this is.",
+                  "enum": [
+                    "hero",
+                    "about",
+                    "treasure",
+                    "skills",
+                    "background",
+                    "projects",
+                    "journey",
+                    "gallery",
+                    "blog",
+                    "words",
+                    "sandpad",
+                    "text",
+                    "sea"
+                  ]
+                },
+                "show": {
+                  "type": "boolean",
+                  "description": "false hides the section everywhere: page, menu and map. Nothing is lost, switch it back on whenever you like.",
+                  "default": true
+                },
+                "nav": {
+                  "description": "The word in the menu, or false to leave it out. It is always on the map.",
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "const": false
+                    }
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "description": "The heading, written in the sand with a stick."
+                },
+                "intro": {
+                  "type": "string",
+                  "description": "One short sentence next to the heading."
+                },
+                "items": {
+                  "type": "array",
+                  "description": "Newest first.",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "title": {
+                        "type": "string",
+                        "description": "Up to about 40 characters."
+                      },
+                      "date": {
+                        "type": "string",
+                        "description": "Year-month-day, like \"2026-12-22\". It becomes the postmark.",
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                      },
+                      "text": {
+                        "type": "string",
+                        "description": "What it is about. Up to about 130 characters."
+                      },
+                      "url": {
+                        "type": "string",
+                        "description": "The post itself. The whole card becomes the link."
+                      },
+                      "card": {
+                        "enum": [
+                          "tide",
+                          "sunset",
+                          "palm",
+                          "night",
+                          "boat",
+                          "javascript",
+                          "lighthouse",
+                          "waves",
+                          "desk"
+                        ],
+                        "description": "A drawn picture for the front."
+                      },
+                      "image": {
+                        "type": "string",
+                        "description": "Your own picture for the front, like \"/posts/first.jpg\"."
+                      },
+                      "alt": {
+                        "type": "string",
+                        "description": "What that picture shows."
+                      }
+                    },
+                    "required": [
+                      "title",
+                      "date"
+                    ]
+                  }
+                },
+                "action": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "description": "The words on the button."
+                    },
+                    "url": {
+                      "type": "string",
+                      "description": "Where it leads. \"https://…\", \"mailto:…\", \"#section-id\", or \"/file.pdf\" for a file in the public folder. Leave it empty for no link."
+                    },
+                    "style": {
+                      "enum": [
+                        "primary",
+                        "sand"
+                      ],
+                      "description": "\"primary\" is the red button, \"sand\" is plain words with a line in the sand."
+                    }
+                  },
+                  "required": [
+                    "label",
+                    "url"
+                  ],
+                  "description": "A button below the cards. It only shows with a url."
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "title"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "words"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "description": "Kind words from shells.",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Its address on the page: \"projects\" becomes #projects. Letters, numbers and dashes. Every section needs its own.",
+                  "pattern": "^[A-Za-z][\\w-]*$"
+                },
+                "type": {
+                  "description": "Which kind of page this is.",
+                  "enum": [
+                    "hero",
+                    "about",
+                    "treasure",
+                    "skills",
+                    "background",
+                    "projects",
+                    "journey",
+                    "gallery",
+                    "blog",
+                    "words",
+                    "sandpad",
+                    "text",
+                    "sea"
+                  ]
+                },
+                "show": {
+                  "type": "boolean",
+                  "description": "false hides the section everywhere: page, menu and map. Nothing is lost, switch it back on whenever you like.",
+                  "default": true
+                },
+                "nav": {
+                  "description": "The word in the menu, or false to leave it out. It is always on the map.",
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "const": false
+                    }
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "description": "The heading, written in the sand with a stick."
+                },
+                "intro": {
+                  "type": "string",
+                  "description": "One short sentence next to the heading."
+                },
+                "items": {
+                  "type": "array",
+                  "description": "Three lie well in a row.",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "quote": {
+                        "type": "string",
+                        "description": "Only things people really said, with their OK."
+                      },
+                      "name": {
+                        "type": "string",
+                        "description": "Who said it."
+                      },
+                      "role": {
+                        "type": "string",
+                        "description": "Who that is to you."
+                      }
+                    },
+                    "required": [
+                      "quote",
+                      "name"
+                    ]
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "title"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "sandpad"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "description": "A patch of sand to draw in.",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Its address on the page: \"projects\" becomes #projects. Letters, numbers and dashes. Every section needs its own.",
+                  "pattern": "^[A-Za-z][\\w-]*$"
+                },
+                "type": {
+                  "description": "Which kind of page this is.",
+                  "enum": [
+                    "hero",
+                    "about",
+                    "treasure",
+                    "skills",
+                    "background",
+                    "projects",
+                    "journey",
+                    "gallery",
+                    "blog",
+                    "words",
+                    "sandpad",
+                    "text",
+                    "sea"
+                  ]
+                },
+                "show": {
+                  "type": "boolean",
+                  "description": "false hides the section everywhere: page, menu and map. Nothing is lost, switch it back on whenever you like.",
+                  "default": true
+                },
+                "nav": {
+                  "description": "The word in the menu, or false to leave it out. It is always on the map.",
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "const": false
+                    }
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "description": "The heading, written in the sand with a stick."
+                },
+                "intro": {
+                  "type": "string",
+                  "description": "One short sentence next to the heading."
+                },
+                "clear": {
+                  "type": "string",
+                  "description": "The button that lets the water in."
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "title"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "text"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "description": "A plain page for anything else. Use it as often as you like.",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Its address on the page: \"projects\" becomes #projects. Letters, numbers and dashes. Every section needs its own.",
+                  "pattern": "^[A-Za-z][\\w-]*$"
+                },
+                "type": {
+                  "description": "Which kind of page this is.",
+                  "enum": [
+                    "hero",
+                    "about",
+                    "treasure",
+                    "skills",
+                    "background",
+                    "projects",
+                    "journey",
+                    "gallery",
+                    "blog",
+                    "words",
+                    "sandpad",
+                    "text",
+                    "sea"
+                  ]
+                },
+                "show": {
+                  "type": "boolean",
+                  "description": "false hides the section everywhere: page, menu and map. Nothing is lost, switch it back on whenever you like.",
+                  "default": true
+                },
+                "nav": {
+                  "description": "The word in the menu, or false to leave it out. It is always on the map.",
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "const": false
+                    }
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "description": "The heading, written in the sand with a stick."
+                },
+                "lead": {
+                  "type": "string",
+                  "description": "Large, bold text."
+                },
+                "text": {
+                  "description": "Normal text. An empty line (\\n\\n) starts a new paragraph.",
+                  "type": [
+                    "string",
+                    "array"
+                  ],
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "items": {
+                  "type": "array",
+                  "description": "A list.",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "title": {
+                            "type": "string",
+                            "description": "Bold."
+                          },
+                          "text": {
+                            "type": "string",
+                            "description": "Normal."
+                          },
+                          "url": {
+                            "type": "string",
+                            "description": "Where it leads. \"https://…\", \"mailto:…\", \"#section-id\", or \"/file.pdf\" for a file in the public folder. Leave it empty for no link."
+                          },
+                          "linkLabel": {
+                            "type": "string",
+                            "description": "The words of the link."
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "action": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "description": "The words on the button."
+                    },
+                    "url": {
+                      "type": "string",
+                      "description": "Where it leads. \"https://…\", \"mailto:…\", \"#section-id\", or \"/file.pdf\" for a file in the public folder. Leave it empty for no link."
+                    },
+                    "style": {
+                      "enum": [
+                        "primary",
+                        "sand"
+                      ],
+                      "description": "\"primary\" is the red button, \"sand\" is plain words with a line in the sand."
+                    }
+                  },
+                  "required": [
+                    "label",
+                    "url"
+                  ],
+                  "description": "A button at the end."
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "title"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "sea"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "description": "The end of the walk, with the contact form. Always last.",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Its address on the page: \"projects\" becomes #projects. Letters, numbers and dashes. Every section needs its own.",
+                  "pattern": "^[A-Za-z][\\w-]*$"
+                },
+                "type": {
+                  "description": "Which kind of page this is.",
+                  "enum": [
+                    "hero",
+                    "about",
+                    "treasure",
+                    "skills",
+                    "background",
+                    "projects",
+                    "journey",
+                    "gallery",
+                    "blog",
+                    "words",
+                    "sandpad",
+                    "text",
+                    "sea"
+                  ]
+                },
+                "show": {
+                  "type": "boolean",
+                  "description": "false hides the section everywhere: page, menu and map. Nothing is lost, switch it back on whenever you like.",
+                  "default": true
+                },
+                "nav": {
+                  "description": "The word in the menu, or false to leave it out. It is always on the map.",
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "const": false
+                    }
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "description": "The heading, written in the sand with a stick."
+                },
+                "intro": {
+                  "type": "string",
+                  "description": "One short sentence next to the heading."
+                },
+                "email": {
+                  "type": "string",
+                  "description": "Your address. The form uses it when a note cannot be sent by itself."
+                },
+                "web3formsKey": {
+                  "type": "string",
+                  "description": "Your access key from web3forms.com. With it the form sends by itself. It is safe in here: it can only send mail to you. When sending fails, or the key is empty, the visitor’s mail app opens with the note."
+                },
+                "form": {
+                  "type": "boolean",
+                  "description": "Show the contact form.",
+                  "default": true
+                },
+                "social": {
+                  "type": "boolean",
+                  "description": "Show the social links here too.",
+                  "default": true
+                },
+                "signature": {
+                  "type": "string",
+                  "description": "Written in the sand and washed away by the waves. <3 becomes a heart."
+                },
+                "copyright": {
+                  "type": "string",
+                  "description": "Cut into the wooden board that drifts at the end of the page. {year} becomes the current year. Leave it empty and there is no board.",
+                  "default": ""
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "title"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "labels": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "header": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "skip": {
+              "type": "string",
+              "default": "Skip to the content"
+            },
+            "map": {
+              "type": "string",
+              "default": "Map"
+            },
+            "mapTitle": {
+              "type": "string",
+              "default": "Where to?"
+            },
+            "mapClose": {
+              "type": "string",
+              "default": "Fold it up"
+            },
+            "sound": {
+              "type": "string",
+              "default": "Sound"
+            },
+            "calm": {
+              "type": "string",
+              "default": "Calm the sea"
+            },
+            "step": {
+              "type": "string",
+              "default": "step to the sea"
+            },
+            "steps": {
+              "type": "string",
+              "default": "steps to the sea"
+            },
+            "arrived": {
+              "type": "string",
+              "default": "steps left, you made it"
+            },
+            "stepShort": {
+              "type": "string",
+              "default": "step"
+            },
+            "stepsShort": {
+              "type": "string",
+              "default": "steps"
+            }
+          }
+        },
+        "links": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "achievement": {
+              "type": "string",
+              "default": "See it"
+            },
+            "project": {
+              "type": "string",
+              "default": "Have a look"
+            },
+            "moreProjects": {
+              "type": "string",
+              "default": "Show more projects"
+            },
+            "more": {
+              "type": "string",
+              "default": "Read more"
+            },
+            "home": {
+              "type": "string",
+              "default": "Back to shore"
+            }
+          }
+        },
+        "sandpad": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "ideas": {
+              "type": "string",
+              "default": "Out of ideas?"
+            },
+            "heart": {
+              "type": "string",
+              "default": "A heart"
+            },
+            "star": {
+              "type": "string",
+              "default": "A star"
+            },
+            "sun": {
+              "type": "string",
+              "default": "A sun"
+            }
+          }
+        },
+        "form": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string",
+              "default": "Your name"
+            },
+            "email": {
+              "type": "string",
+              "default": "Your email"
+            },
+            "note": {
+              "type": "string",
+              "default": "Your note"
+            },
+            "send": {
+              "type": "string",
+              "default": "Put it in the bottle"
+            },
+            "opensMail": {
+              "type": "string",
+              "default": "This opens your mail app with the note written out."
+            },
+            "goesStraight": {
+              "type": "string",
+              "default": "It goes straight to my inbox."
+            },
+            "subject": {
+              "type": "string",
+              "default": "A note from {name}"
+            },
+            "needsName": {
+              "type": "string",
+              "default": "Add your name so I know who wrote."
+            },
+            "needsEmail": {
+              "type": "string",
+              "default": "Add an email I can answer, like name@example.com."
+            },
+            "needsNote": {
+              "type": "string",
+              "default": "The note is still empty."
+            },
+            "oneMissing": {
+              "type": "string",
+              "default": "One thing is missing."
+            },
+            "someMissing": {
+              "type": "string",
+              "default": "A few things are missing."
+            },
+            "mailOpened": {
+              "type": "string",
+              "default": "Your mail app should be open now. Press send there and it is on its way."
+            },
+            "sending": {
+              "type": "string",
+              "default": "Rolling up your note."
+            },
+            "sent": {
+              "type": "string",
+              "default": "It is in the bottle. Thank you, I will write back."
+            },
+            "sentBack": {
+              "type": "string",
+              "default": "The sea sent it back, so your mail app should be open now with the same note. Press send there."
+            },
+            "tooLong": {
+              "type": "string",
+              "default": "It is a long one, so only the start fits in there. Copy the whole note and paste it over."
+            },
+            "rescue": {
+              "type": "string",
+              "default": "Nothing opened? Write to {email} or {copy}."
+            },
+            "copy": {
+              "type": "string",
+              "default": "copy the note"
+            },
+            "copied": {
+              "type": "string",
+              "default": "Your note is copied."
+            },
+            "failed": {
+              "type": "string",
+              "default": "The sea sent it back. Try again in a moment."
+            },
+            "noAddress": {
+              "type": "string",
+              "default": "This note has no address yet. Try one of the other links on this page."
+            }
+          }
+        },
+        "spoken": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "logo": {
+              "type": "string",
+              "default": "Back to the start"
+            },
+            "menu": {
+              "type": "string",
+              "default": "Main"
+            },
+            "tags": {
+              "type": "string",
+              "default": "Made with"
+            },
+            "previousPostcard": {
+              "type": "string",
+              "default": "Previous postcard"
+            },
+            "nextPostcard": {
+              "type": "string",
+              "default": "Next postcard"
+            },
+            "sandpad": {
+              "type": "string",
+              "default": "An empty patch of sand. Draw on it with a finger, a pen or the mouse."
+            },
+            "heart": {
+              "type": "string",
+              "default": "love by"
+            }
+          }
+        }
+      },
+      "description": "The small words around your content. Handy for another language. {name} and {email} are filled in for you."
+    }
+  }
+}

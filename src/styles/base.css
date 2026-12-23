@@ -1,0 +1,100 @@
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+/* Browsers note an element to find your place again when you come back. The beach moves its elements around, so they go by the scroll position alone. */
+html { overflow-anchor: none; }
+html { background: var(--sand); scrollbar-color: var(--wood) var(--sand); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; position: relative; color: var(--ink); font-family: var(--font-text); font-size: var(--text-m); font-weight: var(--weight-text); line-height: 1.5; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; caret-color: var(--coral-deep); -webkit-tap-highlight-color: transparent; }
+::selection { background: var(--lagoon); color: var(--cream); }
+
+h1, h2, h3 { margin: 0; font-weight: var(--weight-strong); line-height: 1.1; overflow-wrap: break-word; min-width: 0; text-wrap: balance; font-synthesis: none; }
+p { margin: 0; text-wrap: pretty; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+dl, dd, figure, blockquote { margin: 0; }
+a { color: inherit; }
+svg, img, canvas { display: block; }
+img { max-width: 100%; }
+button, input, textarea { font: inherit; color: inherit; }
+button { padding: 0; border: 0; background: none; cursor: pointer; touch-action: manipulation; }
+[hidden] { display: none !important; }
+
+:focus { outline: none; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; border-radius: var(--radius-s); }
+[tabindex='-1']:focus-visible { outline: none; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.defs { position: absolute; }
+.skip { position: fixed; z-index: calc(var(--z-bar) + 1); left: var(--space-md); top: var(--space-md); padding: var(--space-sm) var(--space-lg); background: var(--navy); color: var(--cream); border-radius: var(--radius-m); transform: translateY(-200%); }
+.skip:focus-visible { transform: none; }
+
+/* ── the canvases ─────────────────────────────────────────────────────────────────────────── */
+.layer { position: fixed; left: 0; top: 0; width: 100%; height: 100lvh; pointer-events: none; }
+.layer-sand { z-index: 0; background: radial-gradient(120% 90% at 30% 12%, var(--sand-light), var(--sand) 46%, var(--sand-dark)); }
+.js:not(.flat, .is-sandy) :is(.layer-sand, .layer-sea) { opacity: 0; }
+.is-sandy :is(.layer-sand, .layer-sea) { transition: opacity var(--dur-2) linear; }
+.layer-sea { z-index: var(--z-sea); visibility: hidden; }
+.layer-fx { z-index: var(--z-stick); }
+
+html.lenis { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+
+/* ── drawn with a stick ───────────────────────────────────────────────────────────────────── */
+.carve { display: block; position: relative; }
+.carve svg { overflow: visible; }
+.line { display: block; width: 100%; height: 100%; fill: none; stroke: var(--damp); stroke-linecap: round; stroke-linejoin: round; }
+.hand { display: block; height: 1.16em; width: calc(var(--w) * 1em); overflow: visible; }
+.hand path { fill: none; stroke: var(--damp); stroke-width: var(--pen, 78); stroke-linecap: round; stroke-linejoin: round; }
+.hand-line { display: flex; flex-wrap: wrap; gap: 0 0.25em; }
+.hand-half { display: flex; flex-wrap: wrap; justify-content: inherit; gap: inherit; }
+.signature-line { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 0.24em; }
+.carve > svg:not(.hand) { fill: none; stroke: var(--damp); stroke-linecap: round; stroke-linejoin: round; }
+/* Without the sand renderer the strokes still look pressed in: dark groove, light far edge. */
+.carve svg { filter: drop-shadow(0 1.5px 0 var(--sand-light)); }
+.js .carve svg { opacity: 0; filter: none; }
+.js.flat .carve svg { opacity: 1; filter: drop-shadow(0 1.5px 0 var(--sand-light)); transition: opacity var(--dur-3) var(--ease-soft); }
+
+/* ── shared pieces ────────────────────────────────────────────────────────────────────────── */
+.page { width: min(100% - 2 * var(--gutter), var(--container)); margin-inline: auto; position: relative; z-index: 1; container-type: inline-size; }
+.section { position: relative; padding-block: var(--section-gap); }
+.heading { font-size: var(--text-heading); line-height: 1; margin-left: -0.05em; }
+/* A title shrinks a little to stay on one line, and a long word shrinks until it fits. */
+.heading .hand-line, .signature .hand-line { font-size: min(1em, 99cqi / var(--longest), max(0.78em, 99cqi / var(--line))); }
+.heading.is-centred .hand-line { justify-content: center; }
+.intro { font-size: var(--text-l); line-height: 1.4; color: var(--ink); max-width: 34ch; margin-top: var(--space-md); }
+.lead { font-size: var(--text-lead); line-height: 1.22; font-weight: var(--weight-strong); font-stretch: 96%; letter-spacing: -0.012em; max-width: 27ch; text-wrap: pretty; }
+.copy { font-size: var(--text-l); line-height: 1.5; max-width: 46ch; margin-top: var(--space-lg); }
+.split-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-xs) var(--space-2xl); }
+.split-head .intro { padding-bottom: 0.7em; }
+
+/* A sticker lying on the sand. Hover peels it up, press flattens it. */
+.button { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0.42em 1.35em 0.36em; border: 4px solid var(--cream); border-radius: var(--radius-pebble); background: var(--coral-deep); color: var(--cream); font-family: var(--font-print); font-size: 1.3125rem; font-weight: 400; line-height: 1.15; text-align: center; text-decoration: none; box-shadow: 0 1px 0 color-mix(in srgb, var(--shade) 30%, transparent), 4px 6px 10px color-mix(in srgb, var(--shade) 40%, transparent); transition: transform var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out), background-color var(--dur-2) var(--ease-out); }
+.button::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(130deg, color-mix(in srgb, var(--cream) 46%, transparent), transparent 21%); pointer-events: none; }
+@media (hover: hover) {
+  .button:hover { transform: translate(-2px, -4px) rotate(-1.4deg); box-shadow: 0 1px 0 color-mix(in srgb, var(--shade) 20%, transparent), 9px 14px 18px color-mix(in srgb, var(--shade) 34%, transparent); }
+}
+.button:active { transform: translate(1px, 2px) scale(0.985); box-shadow: 0 0 0 color-mix(in srgb, var(--shade) 30%, transparent), 1px 1px 3px color-mix(in srgb, var(--shade) 60%, transparent); transition-duration: var(--dur-1); }
+.button:focus-visible { border-radius: var(--radius-pebble); }
+/* An icon in a button is drawn with the stick again whenever someone points at it. */
+.button-icon { flex: none; width: 1.3em; height: 1.3em; margin-inline: calc(-1 * var(--space-2xs)) var(--space-sm); overflow: visible; stroke: currentColor; stroke-width: 8; }
+.button-icon path { stroke-dasharray: 1; }
+.button:is(:hover, :focus-visible) .button-icon path { animation: button-draw 620ms var(--ease-soft) backwards; }
+.button:is(:hover, :focus-visible) .button-icon path + path { animation-delay: 460ms; animation-duration: 300ms; }
+@keyframes button-draw { from { stroke-dashoffset: 1; } }
+
+.sand-link { position: relative; display: inline-flex; align-items: center; min-height: 54px; padding: var(--space-2xs) var(--space-2xs) var(--space-xs); font-size: 1.3125rem; font-weight: var(--weight-strong); font-stretch: 92%; text-decoration: none; }
+.sand-line { position: absolute; left: -2px; right: -2px; bottom: 5px; height: 11px; }
+.sand-line svg { width: 100%; height: 100%; }
+.text-link { font-weight: var(--weight-strong); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; text-decoration-color: var(--coral); transition: text-decoration-color var(--dur-2) var(--ease-out); }
+@media (hover: hover) { .text-link:hover { text-decoration-color: var(--lagoon-deep); } }
+
+.social { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-md); }
+.social-link { position: relative; display: block; width: 50px; height: 50px; }
+.social-icon { width: 100%; height: 100%; }
+.social-name { position: absolute; left: 50%; bottom: calc(100% + 4px); padding: var(--nudge) var(--space-sm) 0; border-radius: var(--radius-s); background: var(--navy); color: var(--cream); font-size: 0.9375rem; font-weight: var(--weight-strong); font-stretch: 88%; line-height: 1.6; white-space: nowrap; transform: translate(-50%, 0); transition: opacity var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-back); pointer-events: none; }
+.js .social-link:not(:hover, :focus-visible) .social-name { opacity: 0; transform: translate(-50%, 6px); }
+@media (hover: none) { .js .social-link:not(:focus-visible) .social-name { opacity: 0; } }
+html:not(.js) .social-link:not(:hover, :focus-visible) .social-name { clip-path: inset(50%); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

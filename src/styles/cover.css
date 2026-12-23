@@ -1,0 +1,104 @@
+/* The cover. Its size unit --u keeps the whole composition in proportion, like a poster that scales. */
+.tide { position: relative; }
+.tide-alone { overflow: clip; } /* no walk below, so nothing hangs over the edge */
+.hero, .hero-afloat { --u: min(1vw, 1.6svh); --unit: calc(var(--u) / 14.4); --extra: calc(100svh - 62.5 * var(--u)); --edge: max(0px, 50% - 50 * var(--u)); height: 100svh; }
+.hero { position: relative; z-index: var(--z-page); overflow-x: clip; }
+.hero-afloat { position: absolute; z-index: var(--z-float); inset: 0 0 auto; pointer-events: none; overflow-x: clip; }
+/* With scripting and WebGL the cover stays put while the wave comes in and leaves again. */
+.flows .tide-floods { height: calc(100svh + var(--flood) + var(--ebb)); }
+.flows .tide-floods .hero, .flows .tide-floods .hero-afloat, .flows .shoreline-floods .walk { position: sticky; top: 0; }
+.flows .tide-floods .hero-afloat { margin-top: -100svh; }
+.flows.is-washed .hero, .flows.is-washed .hero-afloat { visibility: hidden; }
+
+.hero-words { position: absolute; left: calc(var(--edge) + 6 * var(--u)); top: calc(8.4 * var(--u) + 0.3 * var(--extra)); width: calc(50 * var(--u)); }
+.hero-title { line-height: 1; }
+.hero-hello { font-size: calc(6.5 * var(--u)); margin-left: -0.05em; }
+.hero-name { font-size: calc(11.8 * var(--u)); margin: -0.09em 0 0 -0.04em; --pen: 66; }
+/* The name stays on one line, however long it is. */
+.hero-words { container-type: inline-size; }
+.hero-name .hand-line, .hero-hello .hand-line { flex-wrap: nowrap; font-size: min(1em, 99cqi / var(--line)); }
+.hero-intro { max-width: 25em; margin-top: calc(1.5 * var(--u)); font-size: max(17px, 1.6 * var(--u)); line-height: 1.4; font-weight: var(--weight-text); }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) calc(2.2 * var(--u)); margin-top: calc(2 * var(--u)); }
+
+.hero-portrait { position: absolute; left: calc(var(--edge) + 54.4 * var(--u)); top: calc(9.6 * var(--u) + 0.3 * var(--extra)); width: calc(36.5 * var(--u)); aspect-ratio: 1; }
+.hero-face, .hero-ring { width: 100%; height: 100%; }
+/* The ring is 80.4% of the drawing with the sun's rays. A picture fills it. */
+.hero-sand, .hero-photo { position: absolute; left: 9.7%; top: 9.7%; width: 80.4%; height: 80.4%; border-radius: 50%; object-fit: cover; }
+.hero-photo { left: 13%; top: 13%; width: 74%; height: 74%; border: 6px solid var(--cream); }
+/* The sand renderer presses the picture in and fades it in, ring and all. Without it the picture lies there itself, in the light of this beach. */
+.hero-sand { filter: brightness(1.42) saturate(0.94); -webkit-mask: radial-gradient(closest-side, var(--ink) 90%, transparent); mask: radial-gradient(closest-side, var(--ink) 90%, transparent); }
+.js .hero-sand, .js .hero-photo { opacity: 0; }
+.js.flat .hero-sand, .js.flat .hero-photo, .js .hero-sand.is-loose { opacity: 1; }
+.hero-sand, .js.flat .hero-photo, .js.flat .hero-ring svg { transition: opacity 1.8s var(--ease-soft); }
+.hero-social { position: absolute; right: calc(var(--edge) + 5 * var(--u)); bottom: calc(3.2 * var(--u)); gap: max(var(--space-xs), 1.1 * var(--u)); }
+.hero-social .social-link { width: max(44px, 3.5 * var(--u)); height: max(44px, 3.5 * var(--u)); }
+
+.hero-props { position: absolute; inset: 0 var(--edge); pointer-events: none; }
+.hero-afloat .prop { left: calc(var(--edge) + var(--x, 0)); }
+.hero-afloat .prop { will-change: transform; }
+.ball { position: absolute; left: 0; top: 0; width: calc(9 * var(--u)); height: calc(9 * var(--u)); pointer-events: auto; cursor: grab; touch-action: none; }
+
+/* Phones, and any window too low for the poster. The scripts look at this grid to know which cover they are on. */
+@media (max-width: 760px), (max-aspect-ratio: 4 / 5), (max-height: 540px) {
+  .hero, .hero-afloat { --u: min(2.564vw, 1.35svh); --unit: calc(var(--u) / 13); --peek: 0px; }
+  .hero { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; padding: calc(var(--space-2xl) + 1.1 * var(--u)) max(2.2 * var(--u), var(--notch)) calc(8.6 * var(--u) - var(--peek)); }
+  .hero-words, .hero-portrait, .hero-social { position: relative; inset: auto; }
+  .hero-words { width: auto; }
+  .hero-hello { font-size: calc(5.8 * var(--u)); }
+  .hero-name { font-size: calc(8.7 * var(--u)); --pen: 72; }
+  .hero-name .hand-line { font-size: min(1em, 90cqi / var(--line)); }
+  .hero-intro { margin-top: calc(1 * var(--u)); font-size: max(16px, 1.75 * var(--u)); max-width: 21em; }
+  .hero-actions { margin-top: calc(1.4 * var(--u)); gap: var(--space-xs) var(--space-lg); }
+  .hero-portrait { width: auto; height: 100%; max-height: calc(34 * var(--u)); min-height: 0; justify-self: center; align-self: center; }
+  .hero-social { justify-content: space-between; gap: var(--space-2xs); width: min(100%, 400px); margin-inline: auto; }
+  .hero-social .social-link { width: min(46px, 13vw); height: min(46px, 13vw); }
+  /* What lies on the beach peeks in from the bottom, below everything you need. */
+  .hero-props .prop, .hero-afloat .prop { --scale: 0.7 !important; }
+  .hero-umbrella { left: 15% !important; top: calc(100% - 0.6 * var(--u) + var(--peek)) !important; }
+  .hero-towel { left: 58% !important; top: calc(100% + 3.4 * var(--u) + var(--peek)) !important; }
+  .hero-glasses { left: 60% !important; top: calc(100% - 4.2 * var(--u) + var(--peek)) !important; }
+  .hero-flip-l { left: 36% !important; top: calc(100% - 4.4 * var(--u) + var(--peek)) !important; }
+  .hero-flip-r { left: 42.5% !important; top: calc(100% - 5.2 * var(--u) + var(--peek)) !important; }
+  .hero-sunscreen { left: 75% !important; top: calc(100% - 3 * var(--u) + var(--peek)) !important; }
+  .hero-star { left: 6% !important; top: 72% !important; }
+  .hero-star-pink { left: 95% !important; top: 58% !important; }
+  .hero-shell { left: 95% !important; top: 74% !important; }
+  .hero-pebble { display: none; }
+}
+/* A short screen, like a small phone with its address bar showing: the things at the bottom make room for the portrait. */
+@media (max-width: 760px) and (min-aspect-ratio: 5 / 8), (max-height: 540px) and (min-aspect-ratio: 5 / 8) {
+  .hero, .hero-afloat { --peek: calc(3 * var(--u)); }
+  .hero-star-pink { top: 68% !important; }
+  .hero-shell { display: none; }
+}
+@media (max-width: 350px) {
+  .hero-actions { gap: var(--space-xs) var(--space-md); }
+  .hero-actions .button { padding-inline: 0.72em; }
+}
+/* A phone on its side: the portrait moves next to the words. */
+@media (max-width: 760px) and (min-aspect-ratio: 5 / 4), (max-height: 540px) and (min-aspect-ratio: 5 / 4) {
+  .hero { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: minmax(0, 1fr) auto; column-gap: var(--space-lg); }
+  .hero-portrait { grid-area: 1 / 2 / 3 / 3; width: auto; max-height: 34vw; margin-right: 5vw; }
+  .hero-social { max-width: 300px; margin-inline: 0; }
+  .hero-star, .hero-star-pink { display: none; }
+}
+
+/* Browsers without WebGL get a sea that is drawn, not painted. */
+.drawn-sea { position: absolute; pointer-events: none; }
+.js .drawn-sea { display: none; }
+.js.flat .drawn-sea { display: block; }
+.drawn-sea svg { width: 100%; height: 100%; overflow: visible; }
+.drawn-sea-cover { left: calc(100% - 0.5 * var(--edge) - 14.2 * var(--u)); top: calc(21.5 * var(--u)); width: calc(150 * var(--u)); height: calc(60 * var(--u)); margin-left: calc(-75 * var(--u)); transform: rotate(-131deg); transform-origin: 50% 0; }
+.drawn-sea-end { left: 0; right: 0; bottom: 0; height: 47svh; overflow: clip; }
+.swell { animation: swell 6.4s var(--ease-soft) infinite alternate; }
+.swell-1 { animation-duration: 5.6s; }
+.swell-2 { animation-duration: 7.2s; animation-direction: alternate-reverse; }
+.swell-3 { animation-duration: 6.6s; }
+.swell-4 { animation-duration: 8.4s; animation-direction: alternate-reverse; }
+@keyframes swell { from { transform: translate(-34px, -7px); } to { transform: translate(36px, 9px); } }
+@media (max-width: 760px), (max-aspect-ratio: 4 / 5), (max-height: 540px) {
+  .drawn-sea-cover { left: 93%; top: 17%; }
+}
+@media (max-width: 760px) and (min-aspect-ratio: 5 / 4), (max-height: 540px) and (min-aspect-ratio: 5 / 4) {
+  .drawn-sea-cover { left: 95%; top: 24%; }
+}
