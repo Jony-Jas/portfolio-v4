@@ -404,9 +404,7 @@ function sea(s, { social, homeId, labels }) {
         <div class="note-foot"><button class="button" type="submit">${esc(form.send)}</button><div class="note-help" role="status"><p data-note-status>${esc(key ? form.goesStraight : form.opensMail)}</p>${when(mail, `<p data-note-rescue hidden>${rescue}</p>`)}</div></div>
       </div>
     </form>`)}
-    <div class="sea-sign">
-      ${when(signature, `<p class="signature"><span class="sr-only">${esc(signature.replace('<3', spoken.heart))}</span>${carve(handwrite(lines, { font: 'script' }), { className: 'signature-line', pace: 'write' })}</p>`)}
-    </div>
+    ${when(signature, `<div class="sea-sign"><p class="signature"><span class="sr-only">${esc(signature.replace('<3', spoken.heart))}</span>${carve(handwrite(lines, { font: 'script' }), { className: 'signature-line', pace: 'write' })}</p></div>`)}
   </div>
   <div class="props" aria-hidden="true">${prop(art.starfish('pink', 'data-seat="ellipse .7 .7"', 12), 95, 9, 10, 0.86, { attrs: 'data-lift' })}</div>`;
   const afloat = `

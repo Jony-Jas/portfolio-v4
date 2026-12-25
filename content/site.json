@@ -21,11 +21,11 @@
   },
 
   "social": [
+    { "icon": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/in/your-handle" },
     { "icon": "instagram", "label": "Instagram", "url": "https://www.instagram.com/your-handle" },
-    { "icon": "facebook", "label": "Facebook", "url": "https://www.facebook.com/your-handle" },
     { "icon": "twitter", "label": "Twitter", "url": "https://twitter.com/your-handle" },
     { "icon": "github", "label": "GitHub", "url": "https://github.com/your-handle" },
-    { "icon": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/in/your-handle" },
+    { "icon": "facebook", "label": "Facebook", "url": "https://www.facebook.com/your-handle" },
     { "icon": "mail", "label": "Email", "url": "mailto:you@example.com" }
   ],
 
