@@ -1,10 +1,11 @@
 // One function per section type. Each takes a section from site.json and returns HTML.
 // `path` holds the footprints' route through the section: "x y" pairs, 0..1 across and down. A y like 440px counts from the top.
 import { esc, href, list, paragraphs, when } from './html.js';
-import { handwrite } from './handwriting.js';
+import { handwrite, jot } from './handwriting.js';
 import { carve, drawing, hasDrawing } from './drawings.js';
 import * as art from './art/objects.js';
-import { boardNames, laptop, plank, surfboard } from './art/surf.js';
+import { boardNames, plank, surfboard } from './art/surf.js';
+import { kiosk } from './art/kiosk.js';
 import { scene } from './art/scenes.js';
 import { palm } from './art/shade.js';
 import { octopus } from './art/octopus.js';
@@ -168,13 +169,42 @@ function skills(s) {
   return { html: wrap(s, body, { path: '.3 .06, .14 .2, .06 .44, .045 .74, .028 1', small: '.93 .04, .95 .5, .93 1' }) };
 }
 
-// ── background: four planks and a laptop ────────────────────────────────────────────────────
+// ── background: planks, and a kiosk that chalks up the answers ──────────────────────────────
 const PAINT = ['cream', 'lagoon-light', 'sun-light', 'pink-light'];
-function background(s, { labels, name }) {
-  const machine = laptop();
-  const prompt = esc(s.prompt || `${(name.split(/\s+/)[0] || 'you').toLowerCase()}@beach`);
+/** Words in chalk: drawn for the eye, real text for everyone and everything else. What the hand cannot write is printed. */
+const chalk = (text) => {
+  const drawn = jot(text);
+  return drawn ? `<span class="sr-only">${esc(text)}</span><span class="jot" aria-hidden="true">${drawn}</span>` : `<span class="is-print">${esc(text)}</span>`;
+};
+/** ["Label", "Text"] becomes a row, plain "Text" a line of its own. */
+function answer(output) {
+  let html = '';
+  let pairs = '';
+  const close = () => {
+    if (pairs) html += `<dl class="kiosk-rows">${pairs}</dl>`;
+    pairs = '';
+  };
+  for (const row of output || []) {
+    if (Array.isArray(row)) {
+      pairs += `<div><dt>${chalk(row[0])}</dt><dd>${chalk(row[1])}</dd></div>`;
+    } else {
+      close();
+      html += `<p class="kiosk-note">${chalk(row)}</p>`;
+    }
+  }
+  close();
+  return html;
+}
+
+function background(s, { labels }) {
   const items = s.items || [];
   const id = esc(s.id);
+  const answers = list(items, (it, i) => `
+          <div class="kiosk-panel${i ? '' : ' is-up'}" role="tabpanel" id="${id}-panel-${i}" aria-labelledby="${id}-tab-${i}" tabindex="0">
+            <h3 class="kiosk-title">${esc(it.title)}</h3>
+            ${answer(it.output)}
+            ${when(href(it.url), `<p><a class="kiosk-link" href="${href(it.url)}">${chalk(it.linkLabel || labels.links.more)}</a></p>`)}
+          </div>`);
   const body = `
   <div class="page">
     ${heading(s)}
@@ -186,18 +216,7 @@ function background(s, { labels, name }) {
           <span class="plank-icon">${drawing(it.icon, it.title)}</span>
           <span class="plank-words"><span class="plank-title">${esc(it.title)}</span><span class="plank-text">${esc(it.text)}</span></span>
         </button>`)}</div>
-      <div class="laptop" data-laptop>
-        ${machine.shade}
-        <div class="laptop-lid">${machine.lid}<div class="screen">${list(items, (it, i) => `
-          <div class="screen-panel" role="tabpanel" id="${id}-panel-${i}" aria-labelledby="${id}-tab-${i}" tabindex="0" ${i ? 'data-later' : ''}>
-            <p class="screen-line"><span class="screen-prompt" aria-hidden="true">${prompt}</span> <span class="screen-command">${esc(it.command || `open ${it.title}`)}</span></p>
-            <dl class="screen-out">${list(it.output, (row) => (Array.isArray(row) ? `<div><dt>${esc(row[0])}</dt><dd>${esc(row[1])}</dd></div>` : `<div><dd>${esc(row)}</dd></div>`))}</dl>
-            ${when(href(it.url), `<p><a class="screen-link" href="${href(it.url)}">${esc(it.linkLabel || labels.links.more)}</a></p>`)}
-          </div>`)}
-          <p class="screen-line screen-idle" aria-hidden="true"><span class="screen-prompt">${prompt}</span> <i class="caret"></i></p>
-        </div></div>
-        ${machine.deck}
-      </div>
+      ${kiosk(answers)}
     </div>
   </div>`;
   return { html: wrap(s, body, { path: '.025 .04, .022 .35, .026 .7, .1 .93, .3 1', small: '.95 .03, .96 .5, .94 1' }) };

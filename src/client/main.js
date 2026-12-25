@@ -15,7 +15,7 @@ import { createCards } from './parts/cards.js';
 import { createDents } from './parts/dents.js';
 import { createEnding } from './parts/ending.js';
 import { createFlags } from './parts/flags.js';
-import { createLaptop } from './parts/laptop.js';
+import { createKiosk } from './parts/kiosk.js';
 import { createLift } from './parts/lift.js';
 import { createMap } from './parts/map.js';
 import { createNote } from './parts/note.js';
@@ -50,7 +50,6 @@ const add = async (make) => {
 const opening = root.classList.contains('flat') ? null : createStage();
 // The sand needs a moment. What does not need the sand is set up meanwhile.
 await add(() => createBigCard());
-await add(() => createLaptop());
 const shade = await add(() => createShade());
 const stage = (await opening) || createPlainStage();
 beach.flat = !!stage.plain;
@@ -69,6 +68,7 @@ await add(() => createAfloat(stage));
 await add(() => createPortrait(stage, drawings));
 const ball = await add(() => createBall(stage, crab));
 await add(() => createTreasure(stage, drawings));
+await add(() => createKiosk(stage, tide));
 await add(() => createBoards(stage));
 await add(() => createFlags(stage, steps));
 await add(() => createSnaps(stage));

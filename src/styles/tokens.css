@@ -43,6 +43,8 @@
   --leaf-deep: #25694d;
   --stone: #a9b0ad;
   --stone-deep: #727a7a;
+  --slate: #22343a; /* the board under the awning */
+  --slate-deep: #0a1418;
   --focus: var(--navy);
 
   /* faces: the stick hand is drawn, not typed, so it has no font here */

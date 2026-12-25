@@ -10,7 +10,7 @@ export function createPlainStage() {
   const nothing = () => {};
   return {
     plain: true,
-    fx: { puff: nothing, splash: nothing, bubble: nothing, footfall: nothing, school: nothing, resize: nothing },
+    fx: { puff: nothing, splash: nothing, dust: nothing, bubble: nothing, footfall: nothing, school: nothing, resize: nothing },
     drawings: new Set(),
     dents: new Set(),
     pressed: {},

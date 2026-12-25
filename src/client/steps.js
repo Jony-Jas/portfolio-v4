@@ -4,7 +4,7 @@ import { $, beach, clamp, config } from './beach.js';
 import { SEA } from './tide.js';
 
 const LAND = 0.12; // seconds between the shadow and the print
-const COVERS = '.board, .big-card, .snap, .card, .note, .laptop, .plank';
+const COVERS = '.board, .big-card, .snap, .card, .note, .kiosk, .plank';
 
 /** A smooth line through points, as evenly spaced samples. */
 function walkAlong(points, every) {

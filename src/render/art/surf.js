@@ -1,4 +1,4 @@
-// Surfboards, driftwood planks and the laptop: the big things that carry real text.
+// Surfboards and driftwood planks: the big things that carry real text.
 import { at, blob, line, n, random } from './tools.js';
 
 // ── surfboards ──────────────────────────────────────────────────────────────────────────────
@@ -113,35 +113,6 @@ export function plank(seed, paint = 'cream') {
   }
   const nail = (x, y) => `<circle cx="${x + 1}" cy="${y + 1.6}" r="4.6" fill="#3a1408" fill-opacity=".35"/><circle cx="${x}" cy="${y}" r="4" fill="var(--stone-deep)"/><circle cx="${x - 1}" cy="${y - 1.2}" r="1.5" fill="#fff" fill-opacity=".7"/>`;
   return `<svg class="plank-art plank-shade" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" focusable="false" aria-hidden="true"><path d="${wood}" fill="var(--shade)"/></svg><svg class="plank-art" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" focusable="false" aria-hidden="true"><path d="${wood}" fill="var(--wood-deep)"/><path d="${wood}" fill="var(--wood)" transform="translate(0 -3.6)"/><path d="${coat}" fill="var(--${paint})" fill-opacity=".94" transform="translate(0 -3.600)"/>${chips}<g fill="none" stroke="var(--wood-deep)" stroke-linecap="round">${grain}</g>${knot}<path d="M22 9.500C200 6 440 12 618 8" stroke="#fff" stroke-opacity=".5" stroke-width="2.4" fill="none" stroke-linecap="round"/>${nail(25, 26)}${nail(26, H - 30)}${nail(W - 30, 25)}${nail(W - 29, H - 30)}</svg>`;
-}
-
-// ── laptop, open on the sand ────────────────────────────────────────────────────────────────
-export function laptop() {
-  let keys = '';
-  const rows = [[14, 0], [14, 0.4], [13, 0.7], [12, 1.1], [9, 0]];
-  rows.forEach(([count, shift], row) => {
-    const y = 470 + row * 15.4;
-    const spread = 1 + row * 0.018;
-    const w = (560 / count) * spread;
-    for (let i = 0; i < count; i++) {
-      const wide = row === 4 && i === 4;
-      const x = 380 - 280 * spread + i * w + shift;
-      if (row === 4 && (i === 3 || i === 5)) continue;
-      const kx = wide ? x - w : x;
-      const kw = (wide ? w * 3 : w) - 4;
-      keys += `<rect x="${n(kx + 2)}" y="${n(y)}" width="${n(kw)}" height="12.400" rx="2.600"/>`;
-    }
-  });
-  const lid = 'M44 0H716Q738 0 738 22V444H22V22Q22 0 44 0Z';
-  const deck = 'M22 446H738L759 594Q761 612 742 612H18Q-1 612 1 594Z';
-  const top = `<path d="${lid}" fill="#c9d0d2"/><path d="M46 4H714Q734 4 734 24V446H26V24Q26 4 46 4Z" fill="#10182a"/>`;
-  const base = `<path d="${deck}" fill="#aeb8bb"/><path d="M22 446H738L757 584Q759 602 742 602H18Q1 602 3 584Z" fill="#dde3e4"/><path d="M22 446H738L739.500 456H20.500Z" fill="#8d999d"/><path d="M96 462H664L672 550H88Z" fill="#c3cbce"/><g fill="#2a3346">${keys}</g><path d="M292 556H468L472 594H288Z" fill="#ccd4d6" stroke="#aeb8bb" stroke-width="1.600"/><path d="M5 580L23 452" stroke="#fff" stroke-opacity=".7" stroke-width="2.400"/><g fill="var(--sand)"><circle cx="668" cy="582" r="2.400"/><circle cx="678" cy="575" r="1.500"/><circle cx="689" cy="586" r="2"/><circle cx="655" cy="590" r="1.500"/><circle cx="700" cy="572" r="1.300"/><circle cx="60" cy="592" r="1.800"/><circle cx="72" cy="586" r="1.300"/></g>`;
-  const svg = (name, box, inner) => `<svg class="${name}" viewBox="${box}" preserveAspectRatio="none" focusable="false" aria-hidden="true">${inner}</svg>`;
-  return {
-    shade: svg('laptop-shade', '0 0 760 614', `<path d="${lid}${deck}" fill="var(--shade)"/>`),
-    lid: svg('laptop-top', '0 0 760 446', top),
-    deck: svg('laptop-deck', '0 446 760 168', base),
-  };
 }
 
 export const surfDefs = `<clipPath id="clip-board"><path d="${BOARD}"/></clipPath>`;

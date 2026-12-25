@@ -62,25 +62,49 @@
 @media (hover: hover) { .plank:not([aria-selected='true']):hover { transform: translateX(8px) rotate(calc(var(--lean) * 0.3)); } }
 .plank:active { transition-duration: var(--dur-1); }
 
-.laptop { position: relative; transform: rotate(1.6deg); }
-.laptop svg { width: 100%; height: 100%; overflow: visible; }
-.laptop .laptop-shade { position: absolute; inset: 0; filter: blur(9px); opacity: 0.44; transform: translate(9px, 14px); }
-.laptop-lid { position: relative; aspect-ratio: 760 / 446; container-type: inline-size; }
-.laptop-top { position: absolute; inset: 0; }
-.laptop .laptop-deck { position: relative; height: auto; aspect-ratio: 760 / 168; }
-.screen { position: absolute; left: 5.4%; right: 5.4%; top: 6%; bottom: 3%; padding: 3.2% 4%; overflow: auto; color: var(--cream); font-family: var(--font-code); font-size: clamp(0.8125rem, 2.25cqi, 1rem); line-height: 1.55; font-weight: 400; scrollbar-width: none; }
-.screen-panel { outline-color: var(--sun); }
-.screen-panel + .screen-panel { margin-top: 1em; }
-.js .screen-panel[hidden] + .screen-panel, .js .screen-panel + .screen-panel { margin-top: 0; }
-.screen-prompt { color: var(--lagoon-light); }
-.screen-prompt::after { content: ' $'; color: var(--sun); }
-.screen-out { display: grid; gap: 0.32em; margin-block: 0.7em; }
-.screen-out div { display: grid; grid-template-columns: 6.4em minmax(0, 1fr); gap: 1em; }
-.screen-out dt { color: var(--sun); }
-.screen-out dd:only-child { grid-column: 1 / -1; }
-.screen-link { color: var(--sun-light); }
-.caret { display: inline-block; width: 0.6em; height: 1.1em; vertical-align: -0.18em; background: var(--sun); animation: blink 1.1s steps(1) infinite; }
-@keyframes blink { 50% { opacity: 0; } }
+/* The kiosk. Its pieces are drawn on a width of 760 units, and --k is one of them. Only the slate grows. */
+.kiosk { position: relative; container-type: inline-size; }
+.kiosk > * { --k: calc(100cqi / 760); }
+.kiosk > svg { display: block; position: relative; width: 100%; height: auto; overflow: visible; }
+.kiosk > .kiosk-shade { position: absolute; inset: 0; height: 100%; filter: blur(9px); opacity: 0.42; transform: translate(9px, 14px); }
+.kiosk > .kiosk-shade.is-roof { bottom: auto; height: auto; }
+.kiosk > .kiosk-awning { z-index: 2; will-change: transform; }
+.kiosk-board { position: relative; margin-top: calc(-78 * var(--k)); }
+.kiosk-post { position: absolute; left: calc(70 * var(--k)); top: 0; width: calc(36 * var(--k)); height: 100%; overflow: visible; }
+.kiosk-post + .kiosk-post { left: auto; right: calc(70 * var(--k)); }
+.kiosk-slate { position: relative; display: grid; align-content: start; min-height: calc(480 * var(--k)); margin-inline: calc(98 * var(--k)); padding: calc(90 * var(--k)) calc(14 * var(--k)) calc(112 * var(--k)) calc(26 * var(--k)); background: linear-gradient(color-mix(in srgb, var(--slate-deep) 78%, transparent) calc(52 * var(--k)), transparent calc(150 * var(--k))), radial-gradient(58% 13% at 46% 50%, color-mix(in srgb, var(--cream) 8%, transparent), transparent), radial-gradient(52% 11% at 58% 82%, color-mix(in srgb, var(--cream) 7%, transparent), transparent), var(--slate); color: var(--cream); font-size: clamp(1.3125rem, 3.9cqi, 1.6875rem); line-height: 1.15; }
+.kiosk-panel, .kiosk-doodle { -webkit-mask: url('./chalk.webp') 0 0 / 80px; mask: url('./chalk.webp') 0 0 / 80px; }
+/* The grain hides whatever lies outside the box, so there is room for the focus ring inside. */
+.kiosk-panel { position: relative; grid-area: 1 / 1; margin: calc(-12 * var(--k)); padding: calc(12 * var(--k)); outline-color: var(--sun); outline-offset: -3px; }
+.js .kiosk-panel:not(.is-up, .is-leaving) { visibility: hidden; }
+html:not(.js) .kiosk-panel { grid-area: auto; }
+html:not(.js) .kiosk-panel + .kiosk-panel { margin-top: var(--space-xl); }
+.kiosk-title { width: fit-content; font-family: var(--font-print); font-size: clamp(1.4375rem, 6cqi, 2.5rem); font-weight: 400; line-height: 1.1; text-wrap: balance; overflow-wrap: break-word; }
+.kiosk-rows { display: grid; grid-template-columns: fit-content(42%) minmax(0, 1fr); gap: 0.42em 0.8em; margin-top: 0.62em; }
+.kiosk-rows > div { display: contents; }
+.kiosk-rows dt { color: var(--sun); }
+/* Too narrow for two columns: every label stands above its text. */
+@container (max-width: 300px) {
+  .kiosk-rows { display: block; }
+  .kiosk-rows > div { display: block; margin-top: 0.5em; }
+}
+.kiosk-note { margin-top: 0.5em; }
+.jot { display: flex; flex-wrap: wrap; gap: 0 0.12em; }
+.kiosk .hand { height: 1.06em; max-width: 100%; }
+.kiosk .hand path { stroke: currentColor; --pen: 102; }
+.kiosk .hand.is-part { margin-right: -0.28em; }
+.kiosk .is-print { display: block; font-size: 0.82em; font-weight: var(--weight-strong); line-height: 1.3; overflow-wrap: break-word; }
+.kiosk-link { position: relative; display: inline-flex; outline-color: var(--sun); outline-offset: 0; align-items: center; min-height: 44px; margin-top: 0.4em; color: var(--sun-light); text-decoration: none; }
+.kiosk-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 6px; height: 3px; border-radius: 3px; background: var(--coral-light); transform-origin: 0 50%; transition: transform var(--dur-2) var(--ease-out); }
+@media (hover: hover) { .kiosk-link:hover::after { transform: scaleX(1.08); } }
+.kiosk-doodle { position: absolute; left: 0; bottom: 0; width: 100%; overflow: visible; }
+/* What the sponge leaves behind for a moment. */
+.kiosk-smear { position: absolute; inset: 12% 0 18%; opacity: 0; background: radial-gradient(50% 42% at 50% 46%, color-mix(in srgb, var(--cream) 15%, transparent), transparent); }
+.kiosk > .kiosk-ledge { margin-top: calc(-16 * var(--k)); }
+.kiosk-tool { position: absolute; z-index: 3; bottom: calc(127 * var(--k)); will-change: transform; pointer-events: none; }
+.kiosk-tool svg { display: block; width: 100%; overflow: visible; }
+.kiosk-sponge { left: calc(130 * var(--k)); width: calc(74 * var(--k)); filter: drop-shadow(1px 2px 1px color-mix(in srgb, var(--shade) 40%, transparent)); }
+.kiosk-chalk { left: calc(228 * var(--k)); width: calc(48 * var(--k)); }
 
 /* ── projects ────────────────────────────────────────────────────────────────────────────── */
 .boards { display: grid; gap: var(--space-xl); margin-top: var(--space-xl); }
@@ -204,7 +228,7 @@ html:not(.js) .cards-turn, html:not(.js) .sandpad { display: none; }
 @media (max-width: 1000px) {
   .treasure-grid, .background-grid { grid-template-columns: minmax(0, 1fr); }
   .big-card { max-width: 620px; transform: rotate(-3.5deg); }
-  .laptop { max-width: 640px; }
+  .kiosk { width: 100%; max-width: 640px; justify-self: center; }
   .boards { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-xl); }
   .board { aspect-ratio: 340 / 660; width: min(330px, 45%); }
   .board-art.lying { display: none; }
@@ -246,12 +270,12 @@ html:not(.js) .cards-turn, html:not(.js) .sandpad { display: none; }
   .skill-icon { width: 68px; height: 68px; }
   .dig { --spot: 74px; }
   .dig-cross { inset: 16px 6px; }
-  .planks, .laptop { width: calc(100% + 32px); }
+  .planks, .kiosk { width: calc(100% + 32px); }
+  .kiosk { justify-self: start; }
   .plank { min-height: 104px; padding-inline: calc(2 * var(--space-md)); grid-template-columns: 42px minmax(0, 1fr); gap: var(--space-sm); }
   .plank-icon { width: 42px; height: 42px; }
   .plank-knot { display: none; }
-  .laptop-lid { aspect-ratio: auto; height: 316px; }
-  .screen-out div { grid-template-columns: 5.4em minmax(0, 1fr); gap: 0.6em; }
+  .kiosk-rows { column-gap: 0.55em; }
   .thing-pushpin { --w: 27 !important; top: -11px; }
   .big-card-words { top: 11.5%; right: 9%; }
   .sandpad .props .prop:nth-child(1) { left: 78% !important; top: 97% !important; }

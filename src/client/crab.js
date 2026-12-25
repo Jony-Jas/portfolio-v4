@@ -150,6 +150,7 @@ export function createCrab(stage, { walker, near, plan }) {
     const tall = 40 * UNIT;
     const lines = [];
     for (const el of document.querySelectorAll(WORDS)) {
+      if (el.closest('[inert]')) continue; // answers that are not on the board right now
       const box = el.getBoundingClientRect();
       if (!box.width || box.right < x - 420 || box.left > x + 420 || box.bottom < y - 320 || box.top > y + 320) continue;
       const range = document.createRange();

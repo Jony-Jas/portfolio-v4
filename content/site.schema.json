@@ -932,7 +932,7 @@
               ]
             },
             "then": {
-              "description": "Planks that open something on a laptop.",
+              "description": "Planks, and a kiosk that chalks up what they stand for.",
               "properties": {
                 "id": {
                   "type": "string",
@@ -981,13 +981,9 @@
                   "type": "string",
                   "description": "One short sentence next to the heading."
                 },
-                "prompt": {
-                  "type": "string",
-                  "description": "The start of every line on the laptop, like \"jony@beach\"."
-                },
                 "items": {
                   "type": "array",
-                  "description": "Four planks fit next to the laptop.",
+                  "description": "Four planks fit next to the kiosk.",
                   "items": {
                     "type": "object",
                     "additionalProperties": false,
@@ -1021,13 +1017,9 @@
                         "type": "string",
                         "description": "Up to about 42 characters."
                       },
-                      "command": {
-                        "type": "string",
-                        "description": "What gets typed on the laptop."
-                      },
                       "output": {
                         "type": "array",
-                        "description": "The answer. [\"Label\", \"Text\"] or just \"Text\".",
+                        "description": "What the chalk writes. [\"Label\", \"Text\"] or just \"Text\". Short lines are the easiest to read, and the board grows with them.",
                         "items": {
                           "anyOf": [
                             {

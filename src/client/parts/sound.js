@@ -108,4 +108,6 @@ export function createSound(stage) {
   beach.on('paper', () => burst(3400, 0.24, 0.16, 'highpass'));
   beach.on('thud', () => { tick(120, 0.16, 0.55); burst(420, 0.12, 0.3); });
   beach.on('dig', () => burst(1100, 0.3, 0.4));
+  beach.on('chalk', () => burst(3000 + Math.random() * 1700, 0.05, 0.09, 'bandpass', 2.4));
+  beach.on('wipe', () => { burst(760, 0.26, 0.24, 'lowpass'); setTimeout(() => burst(620, 0.3, 0.22, 'lowpass'), 210); });
 }

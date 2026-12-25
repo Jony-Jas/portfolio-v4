@@ -127,14 +127,12 @@
       "show": true,
       "nav": "Background",
       "title": "Background",
-      "intro": "Pick a plank and the laptop looks it up.",
-      "prompt": "jony@beach",
+      "intro": "Pick a plank and I chalk it up.",
       "items": [
         {
           "icon": "cap",
           "title": "Academic details",
           "text": "What I study and how it is going.",
-          "command": "open academics",
           "output": [
             ["Degree", "Electronics and Communication Engineering"],
             ["Year", "Second-year undergraduate"],
@@ -146,7 +144,6 @@
           "icon": "board",
           "title": "Workshops",
           "text": "Things I learned outside the timetable.",
-          "command": "open workshops",
           "output": [
             ["Sample", "Name of the workshop, year"],
             ["Sample", "What you built or learned there"]
@@ -156,7 +153,6 @@
           "icon": "certificate",
           "title": "Certificates",
           "text": "Courses I saw through to the end.",
-          "command": "open certificates",
           "output": [
             ["Sample", "Course name, issued by, year"],
             ["Sample", "Course name, issued by, year"]
@@ -166,7 +162,6 @@
           "icon": "briefcase",
           "title": "Experience",
           "text": "Internships, freelance work and clubs.",
-          "command": "open experience",
           "output": [
             ["Sample", "Role, company, from and to"],
             ["Sample", "One line on what you shipped"]

@@ -29,7 +29,7 @@ export function createTide(stage) {
   const floodRuler = ruler('width:calc(100*var(--u,14.4px));height:var(--flood)');
   const ebbRuler = ruler('width:1px;height:var(--ebb)');
 
-  const lenis = beach.still ? null : new Lenis({ autoRaf: false, lerp: 0.115, smoothWheel: true, syncTouch: false, prevent: (el) => el.closest?.('dialog, .screen') });
+  const lenis = beach.still ? null : new Lenis({ autoRaf: false, lerp: 0.115, smoothWheel: true, syncTouch: false, prevent: (el) => el.closest?.('dialog') });
   const plan = { flood: 0, ebb: 0, start: 0, sections: [], walk: 0, sea: null };
 
   function measure() {

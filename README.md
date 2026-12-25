@@ -53,7 +53,7 @@ Each block in `"sections"` is one stretch of the beach.
 | `about` | What the first wave leaves behind | `lead` (large), `text` |
 | `treasure` | Achievements, buried under an X | `items`: `title`, `text`, `meta`, `url` |
 | `skills` | Icons drawn in the sand, one inner list for each line | `items`: `name`, `icon` |
-| `background` | Planks that open something on a laptop | `items`: `icon`, `title`, `text`, `command`, `output` |
+| `background` | Planks, and a kiosk that chalks up what they stand for | `items`: `icon`, `title`, `text`, `output`, `url` |
 | `projects` | One surfboard for each project | `showFirst`, `moreLink`, `items`: `title`, `text`, `tags`, `url`, `board` |
 | `journey` | Flags along the footprints | `items`: `when`, `title`, `text` |
 | `gallery` | Photos to pick up and throw | `items`: `image` or `scene`, `caption`, `alt` |
@@ -72,6 +72,20 @@ A link with an empty `"url"` is not shown, so nothing on the page leads nowhere.
 The button under them leads to your GitHub: `"moreLink": "github"` takes the address of that link from `"social"`. Write a full address to send people somewhere else, or `""` for no button.
 
 The boards come in six patterns: `sunset`, `wave`, `classic`, `palm`, `retro` and `reef`. Leave `"board"` out and they take turns.
+
+### What the chalk writes
+
+Each plank in the `background` section has an `"output"`, and that is what goes on the board:
+
+```json
+"output": [
+  ["College", "Name of your college"],
+  ["CGPA", "8.92 / 10"],
+  "A line without a label works too."
+]
+```
+
+Add a `"url"` and a link appears below it. The board grows with your longest answer. The chalk knows the Latin alphabet and all digits; anything else, like Tamil or Hindi, is printed instead of drawn.
 
 ### A page for something new
 

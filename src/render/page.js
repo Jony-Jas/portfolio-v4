@@ -10,6 +10,7 @@ import { gull, shadeDefs } from './art/shade.js';
 import { logo, logoDefs } from './art/logo.js';
 import { octopusDefs } from './art/octopus.js';
 import { driftDefs } from './art/driftwood.js';
+import { kioskDefs } from './art/kiosk.js';
 import { resetScenes } from './art/scenes.js';
 import { readLabels } from './labels.js';
 import { headOf } from './seo.js';
@@ -105,7 +106,7 @@ export function renderPage(content) {
 ${when(palette, `<style>html:root{${palette}}</style>`)}`;
 
   const body = `
-<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>${objectDefs}${surfDefs}${crabDefs}${octopusDefs}${driftDefs}${logoDefs()}${shadeDefs}</defs></svg>
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>${objectDefs}${surfDefs}${crabDefs}${octopusDefs}${driftDefs}${kioskDefs}${logoDefs()}${shadeDefs}</defs></svg>
 <canvas class="layer layer-sand" data-sand aria-hidden="true"></canvas>
 ${bar(shown, tools, homeId, labels)}
 ${when(cover, `<div class="tide${config.flood ? ' tide-floods' : ''}${walk.length ? '' : ' tide-alone'}" data-tide>${front}</div>`)}

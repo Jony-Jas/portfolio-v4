@@ -1,4 +1,4 @@
-// Flying sand, splashes, bubbles, the shadow of a foot about to land, and fish when the page is under water.
+// Flying sand, splashes, chalk dust, bubbles, the shadow of a foot about to land, and fish when the page is under water.
 import { beach, mix } from './beach.js';
 
 const TAU = Math.PI * 2;
@@ -15,6 +15,7 @@ export function createFx(canvas) {
   const tone = (name) => css.getPropertyValue(`--${name}`).trim();
   const SAND = [tone('sand-light'), tone('sand-dark'), tone('sand-deep'), tone('damp')];
   const WATER = [tone('foam'), tone('film'), tone('lagoon-light')];
+  const CHALK = tone('cream');
   const SHADE = tone('shade');
 
   // One soft footprint shadow, drawn once.
@@ -60,6 +61,12 @@ export function createFx(canvas) {
         const v = power * (0.3 + Math.random() * 0.8);
         add({ kind: 1, world, x, y, z: 2, vx: Math.cos(a) * v, vy: Math.sin(a) * v * 0.6, vz: lift * (0.4 + Math.random() * 0.8), size: 1.6 + Math.random() * 3.2, life: 1, fade: 1.2, tone: WATER[(Math.random() * 3) | 0] });
       }
+    },
+
+    /** Chalk that falls off the board. */
+    dust(x, y, world) {
+      if (beach.still) return;
+      add({ kind: 3, world, x: x + (Math.random() - 0.5) * 6, y, vx: (Math.random() - 0.5) * 16, vy: 14 + Math.random() * 36, size: 0.9 + Math.random() * 1.2, life: 1, fade: 1.5 + Math.random() });
     },
 
     bubble(x, y, size = 3 + Math.random() * 6) {
@@ -177,6 +184,20 @@ export function createFx(canvas) {
           ctx.beginPath();
           ctx.arc(b.x - b.size * 0.35, b.y - b.size * 0.35, b.size * 0.2, 0, TAU);
           ctx.stroke();
+          continue;
+        }
+        if (b.kind === 3) {
+          b.life -= dt * b.fade;
+          b.vy += 120 * dt;
+          b.x += b.vx * dt;
+          b.y += b.vy * dt;
+          if (b.life <= 0) {
+            bits.splice(i, 1);
+            continue;
+          }
+          ctx.globalAlpha = b.life * 0.85;
+          ctx.fillStyle = CHALK;
+          ctx.fillRect(b.x, b.y + top, b.size, b.size);
           continue;
         }
         b.vz -= 620 * dt;
