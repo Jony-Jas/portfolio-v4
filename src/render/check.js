@@ -5,7 +5,7 @@ import { boardNames } from './art/surf.js';
 import { defaults as labelDefaults } from './labels.js';
 import { unknownLetters } from './handwriting.js';
 import { href } from './html.js';
-import { boardsOn, moreOf, sections as renderers } from './sections.js';
+import { COUNT, moreOf, onShow, sections as renderers } from './sections.js';
 
 const near = (word, options) => {
   const score = (a, b) => [...a].filter((c) => b.includes(c)).length / Math.max(a.length, b.length);
@@ -64,15 +64,19 @@ export function checkContent(content) {
     if (s.type === 'sea' && content.sections.slice(i + 1).some((o) => o.show !== false)) warnings.push(`${where} is the sea. It always goes last, wherever it sits in the list.`);
     if (['hero', 'sea'].includes(s.type) && content.sections.slice(0, i).some((o) => o.type === s.type && o.show !== false)) warnings.push(`${where} is a second "${s.type}". Only the first one is shown.`);
 
+    if (COUNT[s.type] && 'showFirst' in s) {
+      const { most } = COUNT[s.type];
+      const all = (s.items || []).length;
+      if (!(Number.isInteger(s.showFirst) && s.showFirst >= 1 && s.showFirst <= most)) warnings.push(`${where}: "showFirst" has to be a whole number ${most < Infinity ? `from 1 to ${most}` : 'from 1 up'}. Right now ${onShow(s).length} of ${all} are shown.`);
+      else if (s.showFirst > all) warnings.push(`${where}: "showFirst" asks for ${s.showFirst}, but there are only ${all} in the list.`);
+    }
     if (s.type === 'projects') {
-      if ('showFirst' in s && !(Number.isInteger(s.showFirst) && s.showFirst >= 1 && s.showFirst <= 6)) warnings.push(`${where}: "showFirst" has to be a whole number from 1 to 6. Right now ${boardsOn(s).length} boards are shown.`);
-      else if (s.showFirst > (s.items || []).length) warnings.push(`${where}: "showFirst" asks for ${s.showFirst} boards, but there are only ${(s.items || []).length} projects in the list.`);
       const more = String(s.moreLink ?? 'github').trim();
       if (more && !href(moreOf(s, content.social).url)) warnings.push(`${where}: "moreLink" is "${more}", which is neither the icon of one of your social links nor an address, so the button is left out.${near(more, (content.social || []).map((l) => l.icon))}`);
     }
 
-    // Boards that are not shown can stay unfinished.
-    for (const item of s.type === 'projects' ? boardsOn(s) : (s.items || []).flat()) {
+    // What is not shown can stay unfinished.
+    for (const item of onShow(s).flat()) {
       const name = item.name || item.title || item.caption || 'An item';
       const icon = item.icon || String(item.name).toLowerCase();
       if (s.type === 'skills' && !hasDrawing(icon)) {

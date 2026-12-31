@@ -16,12 +16,23 @@ export function href(url) {
   return esc(u.replace(/^\/(?!\/)/, './'));
 }
 
+/** A link, written as attributes. Whatever leaves this page opens in a new tab, so the beach stays where it was.
+    Mail links do not: they open the mail app, and the new tab would stay behind empty. */
+export function goes(url, rel = '') {
+  const to = href(url);
+  if (!/^(https?:\/\/|\.\/)/i.test(to)) return `href="${to}"`;
+  return `href="${to}" target="_blank" rel="${`${rel} noopener`.trim()}" aria-describedby="new-tab"`;
+}
+
 export const when = (test, html) => (test ? html : '');
 export const list = (items, fn, glue = '') => (items || []).map(fn).join(glue);
+
+/** Running text. A lone "I" or "a" stays with the word after it, so it never hangs at the end of a line. */
+export const prose = (text) => esc(text).replace(/(^|\s)([Ia]) (?=\S)/g, '$1$2\u00a0');
 
 /** One blank line in JSON text ("\n\n") starts a new paragraph. Arrays work too. */
 export const paragraphs = (text, className = '') =>
   (Array.isArray(text) ? text : String(text ?? '').split(/\n\s*\n/))
     .filter(Boolean)
-    .map((p) => `<p${className ? ` class="${className}"` : ''}>${esc(p)}</p>`)
+    .map((p) => `<p${className ? ` class="${className}"` : ''}>${prose(p)}</p>`)
     .join('');

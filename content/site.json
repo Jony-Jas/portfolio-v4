@@ -2,11 +2,11 @@
   "$schema": "./site.schema.json",
 
   "site": {
-    "title": "Jony Jas, web and app developer",
-    "description": "Portfolio of Jony Jas, an ECE undergrad who builds web and mobile apps and designs their interfaces. Walk the beach to the sea.",
+    "title": "Jony Jas, software engineer in Bengaluru",
+    "description": "Jony Jas builds scalable backend services in Java, Go and Node.js, and web interfaces in Angular and React. Walk down the beach to see the projects.",
     "language": "en",
-    "jobTitle": "Web and app developer",
-    "url": ""
+    "jobTitle": "Software engineer",
+    "url": "https://www.jonyjas.com"
   },
 
   "beach": {
@@ -21,12 +21,12 @@
   },
 
   "social": [
-    { "icon": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/in/your-handle" },
-    { "icon": "instagram", "label": "Instagram", "url": "https://www.instagram.com/your-handle" },
-    { "icon": "twitter", "label": "Twitter", "url": "https://twitter.com/your-handle" },
-    { "icon": "github", "label": "GitHub", "url": "https://github.com/your-handle" },
-    { "icon": "facebook", "label": "Facebook", "url": "https://www.facebook.com/your-handle" },
-    { "icon": "mail", "label": "Email", "url": "mailto:you@example.com" }
+    { "icon": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/in/jony-jas" },
+    { "icon": "instagram", "label": "Instagram", "url": "https://www.instagram.com/_jony.j" },
+    { "icon": "twitter", "label": "Twitter", "url": "https://x.com/_jonyj" },
+    { "icon": "github", "label": "GitHub", "url": "https://github.com/Jony-Jas" },
+    { "icon": "facebook", "label": "Facebook", "url": "" },
+    { "icon": "mail", "label": "Email", "url": "mailto:jonyjasjonyjas@gmail.com" }
   ],
 
   "sections": [
@@ -37,7 +37,7 @@
       "nav": "Home",
       "greeting": "Hello, I’m",
       "name": "Jony Jas",
-      "intro": "Web and app developer, UI/UX designer, and an ECE undergrad who likes building cool stuff.",
+      "intro": "Software engineer. I build scalable backend systems for the big waves, and calm web interfaces on top.",
       "portrait": { "image": "/portrait.webp", "look": "sand", "alt": "Portrait of Jony Jas, carved into the sand" },
       "actions": [
         { "label": "My resume", "url": "/resume.pdf", "style": "primary" },
@@ -52,38 +52,8 @@
       "show": true,
       "nav": false,
       "title": "About me",
-      "lead": "I am a second-year ECE undergrad, passionate about software and web development, artificial intelligence and graphic design.",
-      "text": "I also have an interest in computer architecture, and I love exploring new tech stacks and using them to build cool stuff."
-    },
-
-    {
-      "id": "achievements",
-      "type": "treasure",
-      "show": true,
-      "nav": "Achievements",
-      "title": "Achievements",
-      "intro": "X marks the spot. Dig one up.",
-      "postcard": "Greetings from my desk",
-      "items": [
-        {
-          "title": "Synfig Studio 2D Animation Hackathon",
-          "meta": "Hackathon",
-          "text": "Say what you animated, who ran it and how it went.",
-          "url": ""
-        },
-        {
-          "title": "Your second find",
-          "meta": "Sample",
-          "text": "A prize, a paper, a talk or a launch. One line is plenty.",
-          "url": ""
-        },
-        {
-          "title": "Still buried",
-          "meta": "Sample",
-          "text": "Leave this spot marked for the next one.",
-          "url": ""
-        }
-      ]
+      "lead": "I’m a software engineer. I like to find out how things work, and then build my own.",
+      "text": "It began with circuits and moved on to code. Today I work on both ends of an app, and a new idea usually ends up as a side project."
     },
 
     {
@@ -130,41 +100,48 @@
       "intro": "Pick a plank and I chalk it up.",
       "items": [
         {
-          "icon": "cap",
-          "title": "Academic details",
-          "text": "What I study and how it is going.",
+          "icon": "briefcase",
+          "title": "Experience",
+          "text": "Where I have worked so far.",
           "output": [
-            ["Degree", "Electronics and Communication Engineering"],
-            ["Year", "Second-year undergraduate"],
-            ["College", "Add your college here"],
-            ["Grades", "Add your scores here"]
+            ["Flipkart (Cleartrip)", "Software Development Engineer 1, since 2026"],
+            ["Applied Materials", "Software Engineer, 2024 to 2026"],
+            ["Solar Secure", "Full stack intern, 2022"]
           ]
         },
         {
-          "icon": "board",
-          "title": "Workshops",
-          "text": "Things I learned outside the timetable.",
+          "icon": "cap",
+          "title": "Academic details",
+          "text": "What I studied and where.",
           "output": [
-            ["Sample", "Name of the workshop, year"],
-            ["Sample", "What you built or learned there"]
+            ["Degree", "Bachelor’s in Electronics and Communication Engineering"],
+            ["College", "Sri Krishna College of Engineering and Technology"],
+            ["Years", "2020 to 2024"],
+            ["CGPA", "9.18"]
+          ]
+        },
+        {
+          "icon": "heart",
+          "title": "Community",
+          "text": "Where I lend a hand.",
+          "output": [
+            ["HackClub", "Core team at SKCET, organising developer initiatives"],
+            ["Mentoring", "Guided teams in 5+ hackathons"],
+            ["Interviews", "Technical rounds for Youth India Foundation"],
+            ["DevFest", "Speaker buddy, Bengaluru 2024"]
           ]
         },
         {
           "icon": "certificate",
           "title": "Certificates",
-          "text": "Courses I saw through to the end.",
+          "text": "Courses I saw to the end.",
           "output": [
-            ["Sample", "Course name, issued by, year"],
-            ["Sample", "Course name, issued by, year"]
-          ]
-        },
-        {
-          "icon": "briefcase",
-          "title": "Experience",
-          "text": "Internships, freelance work and clubs.",
-          "output": [
-            ["Sample", "Role, company, from and to"],
-            ["Sample", "One line on what you shipped"]
+            ["Wipro", "Java Full Stack Certification"],
+            ["Infosys", "Python Programmer Certification"],
+            ["Udemy", "AWS Cloud Practitioner"],
+            ["Udemy", "The Complete Node.js Developer Course"],
+            ["Udemy", "Modern React with Redux"],
+            ["LinkedIn", "Software Architecture"]
           ]
         }
       ]
@@ -176,51 +153,50 @@
       "show": true,
       "nav": "Projects",
       "title": "Projects",
-      "intro": "One board for each thing I have built.",
+      "intro": "The ones I would show you first.",
       "showFirst": 3,
       "moreLink": "github",
       "items": [
         {
-          "title": "Low Tide",
-          "text": "This beach. Sand and sea drawn live in the browser, with every word coming from one JSON file.",
-          "tags": ["WebGL", "GSAP", "Vite"],
-          "url": "#home",
-          "linkLabel": "Walk it again",
+          "title": "FlowOps",
+          "text": "Runs automated workflows across six Spring Boot services that talk over Kafka and gRPC. Every task is a plugin.",
+          "tags": ["Java", "Spring Boot", "Kafka", "Redis"],
+          "url": "https://github.com/Jony-Jas/flowops",
           "board": "sunset"
         },
         {
-          "title": "Project two",
-          "text": "Say what it does in one line, then who it helped.",
-          "tags": ["Sample"],
-          "url": "",
+          "title": "GopherKV",
+          "text": "A small Redis of my own: one epoll loop, the real Redis protocol, expiring keys, LRU eviction and a backup on disk.",
+          "tags": ["Go", "epoll", "Redis protocol"],
+          "url": "https://github.com/Jony-Jas/gopherKV",
           "board": "wave"
         },
         {
-          "title": "Project three",
-          "text": "The hard part you solved is more interesting than the feature list.",
-          "tags": ["Sample"],
-          "url": "",
+          "title": "tremorkey",
+          "text": "For a MacBook with a dead space bar: it feels the tap through the motion sensors and types the space for you.",
+          "tags": ["Swift", "macOS", "Motion sensors"],
+          "url": "https://github.com/Jony-Jas/tremorkey",
           "board": "classic"
         },
         {
-          "title": "Project four",
-          "text": "A weekend build counts too. Say what you wanted to find out.",
-          "tags": ["Sample"],
-          "url": "",
+          "title": "ngRatingPro",
+          "text": "A rating component for Angular, published on npm. It does half stars and takes your own icons.",
+          "tags": ["Angular", "TypeScript", "npm"],
+          "url": "https://www.npmjs.com/package/ng-rating-pro",
           "board": "palm"
         },
         {
-          "title": "Project five",
-          "text": "Built with others? Name your part in it, then the result.",
-          "tags": ["Sample"],
-          "url": "",
+          "title": "GoShell",
+          "text": "A Unix shell from scratch, with its own parser, pipes, redirects, background jobs, history and tab completion.",
+          "tags": ["Go", "Unix"],
+          "url": "https://github.com/Jony-Jas/goshell",
           "board": "retro"
         },
         {
-          "title": "Project six",
-          "text": "Something unfinished is fine here. Say what comes next.",
-          "tags": ["Sample"],
-          "url": "",
+          "title": "Navisphere",
+          "text": "Sends GPS corrections from the nearest base station to a moving receiver, live on a map.",
+          "tags": ["Go", "React", "WebSockets"],
+          "url": "https://github.com/Jony-Jas/ntrip-caster",
           "board": "reef"
         }
       ]
@@ -233,10 +209,29 @@
       "nav": false,
       "title": "The walk so far",
       "items": [
-        { "when": "First year", "title": "Started my ECE degree", "text": "Circuits by day, code by night." },
-        { "when": "Second year", "title": "Web, apps and interfaces", "text": "Where I am now." },
-        { "when": "Sample", "title": "Your next milestone", "text": "An internship, a launch, a move." },
+        { "when": "2020", "title": "Started my ECE degree", "text": "Circuits by day, code by night." },
+        { "when": "2022", "title": "First internship", "text": "Full stack at Solar Secure Solutions, with React, Node.js and PayPal payments." },
+        { "when": "2024", "title": "Applied Materials, Chennai", "text": "Intern first, then software engineer. Four projects built on the Angular framework I designed." },
+        { "when": "2026", "title": "Flipkart (Cleartrip), Bengaluru", "text": "The service that looks after a trip once it is booked, and a destination search that answers in 15 ms." },
         { "when": "Someday", "title": "The sea", "text": "Keep walking, it is close." }
+      ]
+    },
+
+    {
+      "id": "achievements",
+      "type": "treasure",
+      "show": true,
+      "nav": "Achievements",
+      "title": "Achievements",
+      "intro": "X marks the spot. Dig one up.",
+      "postcard": "Greetings from my desk",
+      "showFirst": 4,
+      "items": [
+        { "title": "Applied Materials Productivity Hackathon", "meta": "2025", "text": "Special mention." },
+        { "title": "Socio-tech Hackathon", "meta": "2024", "text": "Second runner-up." },
+        { "title": "Smart India Hackathon", "meta": "2023", "text": "Finalist." },
+        { "title": "SKCET College Project Expo", "meta": "2022", "text": "Second runner-up." },
+        { "title": "AI for Good Hackathon", "meta": "2021", "text": "Finalist." }
       ]
     },
 
@@ -259,7 +254,7 @@
     {
       "id": "blog",
       "type": "blog",
-      "show": true,
+      "show": false,
       "nav": "Blog",
       "title": "Blog posts",
       "intro": "Postcards from whatever I am learning.",
@@ -292,7 +287,7 @@
     {
       "id": "words",
       "type": "words",
-      "show": true,
+      "show": false,
       "nav": false,
       "title": "Kind words",
       "intro": "Hold a shell to your ear.",
@@ -320,7 +315,7 @@
       "nav": "Contact",
       "title": "Say hello",
       "intro": "You made it to the sea. Put a note in the bottle and I will write back.",
-      "email": "you@example.com",
+      "email": "jonyjasjonyjas@gmail.com",
       "web3formsKey": "5c40b760-22ec-4d2b-ab87-5125578255c7",
       "signature": "Made with <3 Jony Jas",
       "copyright": "© {year} Jony Jas",
@@ -386,7 +381,8 @@
       "previousPostcard": "Previous postcard",
       "nextPostcard": "Next postcard",
       "sandpad": "An empty patch of sand. Draw on it with a finger, a pen or the mouse.",
-      "heart": "love by"
+      "heart": "love by",
+      "newTab": "Opens in a new tab"
     }
   }
 }

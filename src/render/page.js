@@ -120,6 +120,7 @@ ${when(cover, `<div class="tide${config.flood ? ' tide-floods' : ''}${walk.lengt
 ${when(config.gull, gull())}
 ${when(config.crab, crab())}
 ${map(shown, labels)}
+<p id="new-tab" hidden>${esc(labels.spoken.newTab)}</p>
 <script type="application/json" id="beach">${JSON.stringify(config).replace(/</g, '\\u003c')}</script>`;
 
   return { head, body, language };

@@ -26,13 +26,10 @@ In VS Code, hover any key in `site.json` to see what it does, and press Ctrl+Spa
 
 ## Before you publish
 
-The site ships with stand-ins where I had no facts. `npm run check` lists all of them.
+`npm run check` lists what is still a stand-in. This is left:
 
-1. Save your resume as `public/resume.pdf`, over the one that is there.
-2. Put your own links under `"social"`. The button under your projects uses the GitHub one.
-3. Set `"email"` in the `contact` section, and a `"web3formsKey"` so the form sends by itself ([how](#contact-form)).
-4. Replace everything labelled "Sample", or hide that section for now.
-5. Once you know the address of your site, put it in `"site": { "url": "https://…" }`. Search engines and shared links need it ([why](#search-engines)).
+1. `"site": { "url" }` says `https://www.jonyjas.com`. Change it if the site gets another address. Search engines and shared links use it ([why](#search-engines)).
+2. The sections `blog` and `words` are hidden, because they only hold samples. Write your own and set `"show": true`.
 
 ## Show, hide and move sections
 
@@ -51,7 +48,7 @@ Each block in `"sections"` is one stretch of the beach.
 | --- | --- | --- |
 | `hero` | The cover | `greeting`, `name`, `intro`, `portrait`, `actions` |
 | `about` | What the first wave leaves behind | `lead` (large), `text` |
-| `treasure` | Achievements, buried under an X | `items`: `title`, `text`, `meta`, `url` |
+| `treasure` | Achievements, buried under an X | `showFirst`, `postcard`, `items`: `title`, `text`, `meta`, `url` |
 | `skills` | Icons drawn in the sand, one inner list for each line | `items`: `name`, `icon` |
 | `background` | Planks, and a kiosk that chalks up what they stand for | `items`: `icon`, `title`, `text`, `output`, `url` |
 | `projects` | One surfboard for each project | `showFirst`, `moreLink`, `items`: `title`, `text`, `tags`, `url`, `board` |
@@ -63,13 +60,15 @@ Each block in `"sections"` is one stretch of the beach.
 | `text` | A plain page for anything else | `lead`, `text`, `items`, `action` |
 | `sea` | The end, with the contact form | `email`, `web3formsKey`, `signature`, `copyright` |
 
-A link with an empty `"url"` is not shown, so nothing on the page leads nowhere.
+A link with an empty `"url"` is not shown, so nothing on the page leads nowhere. Links to other pages, your resume included, open in a new tab. Mail links open the mail app.
 
-### How many projects
+### How many projects and achievements
 
 `"showFirst": 3` in the `projects` section is the number of boards on the beach. Set it to anything from 1 to 6. The first ones in the list are shown, the others wait in `site.json` and stay off the page.
 
-The button under them leads to your GitHub: `"moreLink": "github"` takes the address of that link from `"social"`. Write a full address to send people somewhere else, or `""` for no button.
+`"showFirst": 4` in the `achievements` section does the same there, with no upper limit. Leave it out and all of them are shown.
+
+The button under the projects leads to your GitHub: `"moreLink": "github"` takes the address of that link from `"social"`. Write a full address to send people somewhere else, or `""` for no button.
 
 The boards come in six patterns: `sunset`, `wave`, `classic`, `palm`, `retro` and `reef`. Leave `"board"` out and they take turns.
 
@@ -201,7 +200,7 @@ The build also writes `robots.txt` and the facts about you in the form search en
 Once the site is online:
 
 1. Add it in [Google Search Console](https://search.google.com/search-console) and hand in the address of your `sitemap.xml`. That is the quickest way to be found.
-2. Replace the samples or hide them first. Search engines read them too.
+2. Keep a section hidden while it holds samples. Search engines read them too.
 3. `robots.txt` only counts at the top of a domain. In a sub-folder like `name.github.io/portfolio/` nobody looks for it, and nothing is lost without it.
 
 If you want to write `robots.txt` or `sitemap.xml` yourself, put your own file in `public/`.

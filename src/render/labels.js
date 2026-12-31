@@ -60,6 +60,7 @@ export const defaults = {
     nextPostcard: 'Next postcard',
     sandpad: 'An empty patch of sand. Draw on it with a finger, a pen or the mouse.',
     heart: 'love by',
+    newTab: 'Opens in a new tab',
   },
 };
 

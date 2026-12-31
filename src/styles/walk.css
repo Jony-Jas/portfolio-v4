@@ -28,9 +28,10 @@
 .dig-cross { position: absolute; inset: 13px; }
 .dig-find { position: absolute; left: calc(50% - 37px); top: calc(50% - 52px); }
 .js .dig-find { visibility: hidden; }
-.dig-title { font-size: var(--text-title); font-weight: var(--weight-strong); font-stretch: 90%; line-height: 1.14; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 3px; text-underline-offset: 5px; transition: text-decoration-color var(--dur-2) var(--ease-out); }
+/* A title always ends at the same height, so one line or two, the find stands right below it. */
+.dig-title { align-self: end; padding-bottom: var(--space-lg); font-size: var(--text-title); font-weight: var(--weight-strong); font-stretch: 90%; line-height: 1.14; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 3px; text-underline-offset: 5px; transition: text-decoration-color var(--dur-2) var(--ease-out); }
 @media (hover: hover) { .dig-button:hover .dig-title { text-decoration-color: var(--coral); } }
-.dig-note { padding-left: calc(var(--spot) + var(--space-md)); margin-top: calc(-1 * var(--space-md)); max-width: 34em; }
+.dig-note { padding-left: calc(var(--spot) + var(--space-md)); margin-top: calc(var(--space-2xs) - var(--space-lg)); max-width: 34em; }
 .dig-meta { color: var(--ink-2); font-size: var(--text-s); font-weight: var(--weight-strong); }
 .js .dig-button[aria-expanded='false'] ~ *, .js .dig:has([aria-expanded='false']) .dig-note { visibility: hidden; opacity: 0; transform: translateY(-8px); }
 .dig-note { transition: opacity var(--dur-3) var(--ease-out), transform var(--dur-3) var(--ease-out), visibility var(--dur-3); }
@@ -55,7 +56,7 @@
 .plank-icon .line { stroke: var(--ink); stroke-width: 6; transition: stroke var(--dur-2) var(--ease-out); }
 .plank-words { position: relative; display: grid; padding-top: var(--nudge); }
 .plank-title { font-family: var(--font-print); font-size: clamp(1.375rem, 1.9vw, 1.75rem); line-height: 1.12; }
-.plank-text { font-size: var(--text-m); line-height: 1.32; font-weight: var(--weight-text); }
+.plank-text { font-size: var(--text-m); line-height: 1.32; font-weight: var(--weight-text); text-wrap: balance; }
 .plank[aria-selected='true'] { transform: translateX(clamp(8px, 1.4vw, 22px)) rotate(0deg); }
 .plank[aria-selected='true'] .plank-shade { transform: translate(11px, 17px); opacity: 0.34; }
 .plank[aria-selected='true'] .plank-icon .line { stroke: var(--coral-deep); }
@@ -113,19 +114,20 @@ html:not(.js) .kiosk-panel + .kiosk-panel { margin-top: var(--space-xl); }
 .board-art.upright { display: none; }
 .board-art.upright [stroke] { vector-effect: non-scaling-stroke; }
 .board-shade { filter: blur(9px); opacity: 0.42; transform: translate(8px, 13px); }
-.board-words { position: absolute; left: 17.5%; right: 25.5%; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; transition: transform var(--dur-3) var(--ease-out); }
-.board-title { font-family: var(--font-print); font-size: clamp(1.625rem, min(5.2cqi, 90cqi / var(--n)), 4rem); font-weight: 400; line-height: 1.02; }
+/* --room is the width the words get on this board. */
+.board-words { --room: 57cqi; position: absolute; left: 17.5%; right: 25.5%; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; transition: transform var(--dur-3) var(--ease-out); }
+.board-title { font-family: var(--font-print); font-size: clamp(1.125rem, min(5.2cqi, 90cqi / var(--n), var(--room) / var(--widest)), 4rem); font-weight: 400; line-height: 1.02; }
 .board-text { max-width: 40em; font-size: clamp(1.0625rem, 1.66cqi, 1.3125rem); line-height: 1.34; font-weight: var(--weight-text); margin-top: 2px; }
 .board-foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--space-lg); margin-top: var(--space-xs); font-size: 1.0625rem; font-weight: var(--weight-strong); font-stretch: 90%; }
 .tags { display: flex; flex-wrap: wrap; gap: 0 var(--space-md); color: var(--ink-2); }
 .board-link { text-decoration-color: var(--coral); text-decoration-thickness: 3px; text-underline-offset: 5px; }
 .board-link::after { content: ''; position: absolute; inset: 0; left: -24%; right: -34%; }
 .board-wave .board-words { bottom: 21%; }
-.board-sunset .board-words { right: 35.5%; }
-.board-classic .board-words { left: 20.5%; }
-.board-palm .board-words { right: 30%; }
-.board-retro .board-words { right: 28%; bottom: 15%; }
-.board-reef .board-words { right: 34%; }
+.board-sunset .board-words { --room: 47cqi; right: 35.5%; }
+.board-classic .board-words { --room: 54cqi; left: 20.5%; }
+.board-palm .board-words { --room: 52.5cqi; right: 30%; }
+.board-retro .board-words { --room: 54.5cqi; right: 28%; bottom: 15%; }
+.board-reef .board-words { --room: 48.5cqi; right: 34%; }
 .boards-more { display: flex; justify-content: center; margin-top: var(--space-xl); }
 @media (hover: hover) {
   .board:has(a):hover .board-art:not(.board-shade), .board:has(a):hover .board-words { transform: translate(-3px, -8px); }
@@ -227,19 +229,20 @@ html:not(.js) .cards-turn, html:not(.js) .sandpad { display: none; }
 /* ── smaller beaches ─────────────────────────────────────────────────────────────────────── */
 @media (max-width: 1000px) {
   .treasure-grid, .background-grid { grid-template-columns: minmax(0, 1fr); }
+  .treasure { --trail: edge; } /* no gap between two columns to walk through any more */
   .big-card { max-width: 620px; transform: rotate(-3.5deg); }
   .kiosk { width: 100%; max-width: 640px; justify-self: center; }
   .boards { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-xl); }
   .board { aspect-ratio: 340 / 660; width: min(330px, 45%); }
   .board-art.lying { display: none; }
   .board-art.upright { display: block; }
-  .board .board-words { left: 14%; right: 13%; top: 35.5%; bottom: 15%; justify-content: center; }
+  .board .board-words { --room: 73cqi; left: 14%; right: 13%; top: 35.5%; bottom: 15%; justify-content: center; }
   .board-wave .board-words { top: 27%; bottom: 27%; }
   .board-classic .board-words { top: 22%; bottom: 19%; }
   .board-palm .board-words { top: 30%; bottom: 17%; }
-  .board-retro .board-words { right: 25%; top: 30%; bottom: 12%; }
+  .board-retro .board-words { --room: 61cqi; right: 25%; top: 30%; bottom: 12%; }
   .board-reef .board-words { top: 28%; bottom: 20%; }
-  .board-title { font-size: clamp(1.5rem, min(12.4cqi, 230cqi / var(--n)), 2.625rem); }
+  .board-title { font-size: clamp(1.125rem, min(12.4cqi, 230cqi / var(--n), var(--room) / var(--widest)), 2.625rem); }
   .board-text { font-size: 1.125rem; }
   .board-foot { display: grid; gap: var(--space-xs); }
   .skills-list { gap: var(--space-lg); }

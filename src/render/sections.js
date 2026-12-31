@@ -1,6 +1,6 @@
 // One function per section type. Each takes a section from site.json and returns HTML.
 // `path` holds the footprints' route through the section: "x y" pairs, 0..1 across and down. A y like 440px counts from the top.
-import { esc, href, list, paragraphs, when } from './html.js';
+import { esc, goes, href, list, paragraphs, prose, when } from './html.js';
 import { handwrite, jot } from './handwriting.js';
 import { carve, drawing, hasDrawing } from './drawings.js';
 import * as art from './art/objects.js';
@@ -21,7 +21,7 @@ const prop = (thing, left, top, turn = 0, scale = 1, { className = '', attrs = '
 const heading = (s, { font, level = 2, className = '' } = {}) =>
   `<h${level} class="heading ${className}" id="${esc(s.id)}-title" tabindex="-1"><span class="sr-only">${esc(s.title)}</span>${carve(handwrite(s.title, { font }), { pace: 'write' })}</h${level}>`;
 
-const intro = (s) => when(s.intro, `<p class="intro">${esc(s.intro)}</p>`);
+const intro = (s) => when(s.intro, `<p class="intro">${prose(s.intro)}</p>`);
 
 const picture = (item, fallback, sizes = '') =>
   item.image && href(item.image)
@@ -31,18 +31,26 @@ const picture = (item, fallback, sizes = '') =>
 const button = (label, url, className = 'button') => {
   const to = href(url);
   return to
-    ? `<a class="${className}" href="${to}">${esc(label)}</a>`
+    ? `<a class="${className}" ${goes(url)}>${esc(label)}</a>`
     : '';
 };
 
 /** A link that is only words in the sand. Hovering lets the tide fill the line underneath. */
 const sandLink = (label, url, attrs = '') =>
-  `<a class="sand-link" href="${href(url)}" ${attrs}><span>${esc(label)}</span>${carve('<svg viewBox="0 0 200 14" preserveAspectRatio="none" stroke-width="5"><path d="M3 8C36 3 70 12 104 7C138 3 168 11 197 6"/></svg>', { className: 'sand-line' })}</a>`;
+  `<a class="sand-link" ${goes(url)} ${attrs}><span>${esc(label)}</span>${carve('<svg viewBox="0 0 200 14" preserveAspectRatio="none" stroke-width="5"><path d="M3 8C36 3 70 12 104 7C138 3 168 11 197 6"/></svg>', { className: 'sand-line' })}</a>`;
 
 export const socialLinks = (social, className = '') => `<ul class="social ${className}">${list(social, (s) => {
   const to = href(s.url);
-  return to ? `<li><a class="social-link" href="${to}"${when(/^http/.test(to), ' rel="me"')} data-fill>${carve(drawing(s.icon, s.label), { className: 'social-icon' })}<span class="social-name">${esc(s.label)}</span></a></li>` : '';
+  return to ? `<li><a class="social-link" ${goes(s.url, 'me')} data-fill>${carve(drawing(s.icon, s.label), { className: 'social-icon' })}<span class="social-name">${esc(s.label)}</span></a></li>` : '';
 })}</ul>`;
+
+/** What you see when "showFirst" is missing, and the most there can be. Without a line here a section always shows everything. */
+export const COUNT = { projects: { usual: 3, most: 6 }, treasure: { usual: Infinity, most: Infinity } };
+/** The items of a section that are shown: the first ones in the list, as many as "showFirst" says. The others wait in site.json. */
+export const onShow = (s) => {
+  const count = COUNT[s.type];
+  return (s.items || []).slice(0, count && Math.min(count.most, Math.max(1, Math.round(Number(s.showFirst)) || count.usual)));
+};
 
 const wrap = (s, body, { path = '', small = '', className = '', attrs = '' } = {}) =>
   `<section class="section ${esc(s.type)} ${className}" id="${esc(s.id)}" ${s.title ? `aria-labelledby="${esc(s.id)}-title"` : ''} data-path="${path}" data-path-small="${small}" ${attrs}>${body}</section>`;
@@ -70,7 +78,7 @@ function hero(s, { nextId, social }) {
       ${when(s.greeting, carve(handwrite(s.greeting || ''), { className: 'hero-hello', order: 0, pace: 'write' }))}
       ${carve(handwrite(s.name, { font: 'script' }), { className: 'hero-name', order: 1, pace: 'write' })}
     </h1>
-    <p class="hero-intro">${esc(s.intro)}</p>
+    <p class="hero-intro">${prose(s.intro)}</p>
     <div class="hero-actions">${actions}</div>
   </div>
   <div class="hero-portrait">${face}</div>
@@ -100,14 +108,14 @@ function about(s) {
   <div class="page about-grid">
     <div class="about-words">
       ${heading(s)}
-      <p class="lead">${esc(s.lead)}</p>
+      <p class="lead">${prose(s.lead)}</p>
       ${paragraphs(s.text, 'copy')}
     </div>
   </div>
   <div class="props" aria-hidden="true">
     ${prop(art.vest('data-seat="box .86 .9"'), 85.5, 70, 14, 1.12, { attrs: 'data-lift' })}
     ${prop(art.seaweed(), 70, 15, 24, 1.05)}
-    ${prop(art.snail('pink', 'data-seat="ellipse .8 .8"'), 63.5, 86, -12, 0.9, { attrs: 'data-lift' })}
+    ${prop(art.snail('pink', 'data-seat="ellipse .8 .8"'), 67, 95.5, -12, 0.9, { attrs: 'data-lift' })}
     ${prop(art.auger('sun', 'data-seat="ellipse .85 .8"'), 5, 90, 34, 0.86, { attrs: 'data-lift' })}
     ${prop(art.pebble(7), 74, 88, 10, 0.9)}${prop(art.pebble(11), 76.6, 85, 60, 0.6)}${prop(art.pebble(3), 44, 6, 0, 0.7)}
   </div>
@@ -126,7 +134,7 @@ function treasure(s, { labels }) {
         <span class="dig-spot">${carve(drawing('cross'), { className: 'dig-cross' })}<span class="dig-find">${art.medal()}</span></span>
         <span class="dig-title">${esc(it.title)}</span>
       </button></h3>
-      <div class="dig-note" id="${id}-note"><p>${esc(it.text)}</p><p class="dig-meta">${esc(it.meta)}${when(href(it.url), ` <a class="text-link" href="${href(it.url)}">${esc(it.linkLabel || labels.links.achievement)}</a>`)}</p></div>
+      <div class="dig-note" id="${id}-note"><p>${esc(it.text)}</p><p class="dig-meta">${esc(it.meta)}${when(href(it.url), ` <a class="text-link" ${goes(it.url)}>${esc(it.linkLabel || labels.links.achievement)}</a>`)}</p></div>
     </li>`;
   };
   const body = `
@@ -138,7 +146,7 @@ function treasure(s, { labels }) {
     <div class="treasure-side">
       ${heading(s)}
       ${intro(s)}
-      <ol class="digs">${list(s.items, item)}</ol>
+      <ol class="digs">${list(onShow(s), item)}</ol>
     </div>
   </div>
   <div class="props" aria-hidden="true">${prop(art.starfish('sun', 'data-seat="ellipse .7 .7"', 21), 4.5, 7, 30, 0.9, { attrs: 'data-lift' })}${prop(art.pebble(13), 47, 90, 0, 0.8)}</div>`;
@@ -166,7 +174,7 @@ function skills(s) {
     <ul class="skills-list">${rows.map((row) => `<li class="skills-row"><ul>${list(row, (it) => `<li class="skill" data-fill>${carve(drawing(it.icon || String(it.name || '').toLowerCase(), it.name), { className: 'skill-icon' })}<span class="skill-name">${esc(it.name)}</span></li>`)}</ul></li>`).join('')}</ul>
   </div>
   <div class="props" aria-hidden="true">${prop(art.scallop('sun', 'data-seat="ellipse .7 .7"'), 94.5, 14, 24, 0.86, { attrs: 'data-lift' })}${prop(art.starfish('pink', 'data-seat="ellipse .7 .7"', 5), 93, 88, 8, 1, { attrs: 'data-lift' })}${prop(art.pebble(17), 90, 20, 0, 0.7)}</div>`;
-  return { html: wrap(s, body, { path: '.3 .06, .14 .2, .06 .44, .045 .74, .028 1', small: '.93 .04, .95 .5, .93 1' }) };
+  return { html: wrap(s, body, { path: '.3 .06, .13 .18, .052 .32, .036 .6, .028 1', small: '.93 .04, .95 .5, .93 1' }) };
 }
 
 // ── background: planks, and a kiosk that chalks up the answers ──────────────────────────────
@@ -203,7 +211,7 @@ function background(s, { labels }) {
           <div class="kiosk-panel${i ? '' : ' is-up'}" role="tabpanel" id="${id}-panel-${i}" aria-labelledby="${id}-tab-${i}" tabindex="0">
             <h3 class="kiosk-title">${esc(it.title)}</h3>
             ${answer(it.output)}
-            ${when(href(it.url), `<p><a class="kiosk-link" href="${href(it.url)}">${chalk(it.linkLabel || labels.links.more)}</a></p>`)}
+            ${when(href(it.url), `<p><a class="kiosk-link" ${goes(it.url)}>${chalk(it.linkLabel || labels.links.more)}</a></p>`)}
           </div>`);
   const body = `
   <div class="page">
@@ -223,8 +231,6 @@ function background(s, { labels }) {
 }
 
 // ── projects, one surfboard each ────────────────────────────────────────────────────────────
-/** The boards that lie on the beach: three unless "showFirst" says otherwise, six at most. The others wait in site.json. */
-export const boardsOn = (s) => (s.items || []).slice(0, Math.min(6, Math.max(1, Math.round(Number(s.showFirst)) || 3)));
 
 /** Where "Show more projects" leads: one of the social links, named by its icon, or an address of its own. */
 export function moreOf(s, social) {
@@ -235,6 +241,10 @@ export function moreOf(s, social) {
   return { url: name, label: host, icon: host === 'github.com' ? 'github' : '' };
 }
 
+/** The widest word of a title in the print face, in em and rounded up, so a board can set its title small enough never to break a word. */
+const bands = [['jil.,:’', 0.4], ['Ift1/()', 0.5], ['cersvxJ#-', 0.6], ['BDGKNOQRTUVYZhn0234689', 0.8], ['HXw&', 1], ['MWm', 1.2]];
+const widest = (title) => Math.max(1, ...String(title ?? '').split(/\s+|(?<=-)/).map((word) => [...word].reduce((em, letter) => em + (bands.find(([letters]) => letters.includes(letter))?.[1] ?? 0.7), 0)));
+
 function projects(s, { labels, social }) {
   const look = (it, i) => it.board || boardNames[i % boardNames.length];
   const more = moreOf(s, social);
@@ -244,18 +254,18 @@ function projects(s, { labels, social }) {
   const body = `
   <div class="page">
     <div class="split-head">${heading(s)}${intro(s)}</div>
-    <ul class="boards">${list(boardsOn(s), (it, i) => `
+    <ul class="boards">${list(onShow(s), (it, i) => `
       <li class="board board-${esc(look(it, i))}" data-board style="--lean:${[-1.6, 1.3, -0.8][i % 3]}deg">
         ${surfboard(look(it, i))}
         <article class="board-words">
-          <h3 class="board-title" style="--n:${String(it.title || '').length}">${esc(it.title)}</h3>
+          <h3 class="board-title" style="--n:${String(it.title || '').length};--widest:${widest(it.title).toFixed(1)}">${esc(it.title)}</h3>
           <p class="board-text">${esc(it.text)}</p>
-          <div class="board-foot"><ul class="tags" aria-label="${esc(labels.spoken.tags)}">${list(it.tags, (t) => `<li>${esc(t)}</li>`)}</ul>${when(href(it.url), `<a class="board-link" href="${href(it.url)}">${esc(it.linkLabel || labels.links.project)}</a>`)}</div>
+          <div class="board-foot"><ul class="tags" aria-label="${esc(labels.spoken.tags)}">${list(it.tags, (t) => `<li>${esc(t)}</li>`)}</ul>${when(href(it.url), `<a class="board-link" ${goes(it.url)}>${esc(it.linkLabel || labels.links.project)}</a>`)}</div>
         </article>
       </li>`)}</ul>
-    ${when(to, `<p class="boards-more"><a class="button" href="${to}">${icon}${esc(labels.links.moreProjects)}<span class="sr-only">, ${esc(more.label)}</span></a></p>`)}
+    ${when(to, `<p class="boards-more"><a class="button" ${goes(more.url)}>${icon}${esc(labels.links.moreProjects)}<span class="sr-only">, ${esc(more.label)}</span></a></p>`)}
   </div>`;
-  return { html: wrap(s, body, { path: '.42 .02, .52 .16, .58 .5, .4 .8, .2 1', small: '.93 0, .9 .5, .94 1' }) };
+  return { html: wrap(s, body, { path: '.42 .02, .52 .16, .58 .5, .27 .78, .2 1', small: '.93 0, .9 .5, .94 1' }) };
 }
 
 // ── the walk so far ─────────────────────────────────────────────────────────────────────────
@@ -318,7 +328,7 @@ function blog(s, { language, labels }) {
       <div class="card-back">
         <span class="stamp" style="--tone:var(--${stamp[i % 3]})" aria-hidden="true">${drawing(['sun', 'star', 'heart'][i % 3])}</span>
         <svg class="postmark" viewBox="0 0 170 90" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.400"><circle cx="44" cy="45" r="38"/><circle cx="44" cy="45" r="27" stroke-width="1.600"/><path d="M84 22q11 -7 22 0t22 0t22 0t22 0M87 38q11 -7 22 0t22 0t22 0t22 0M87 54q11 -7 22 0t22 0t22 0t22 0M84 70q11 -7 22 0t22 0t22 0t22 0"/></g><text x="44" y="43" text-anchor="middle">${esc(day)}</text><text x="44" y="58" text-anchor="middle">${esc(year)}</text></svg>
-        <h3 class="card-title">${to ? `<a href="${to}">${esc(it.title)}</a>` : esc(it.title)}</h3>
+        <h3 class="card-title">${to ? `<a ${goes(it.url)}>${esc(it.title)}</a>` : esc(it.title)}</h3>
         <p class="card-text">${esc(it.text)}</p>
         <p class="card-date"><time datetime="${esc(it.date)}">${longDate(it.date, language)}</time></p>
       </div>
@@ -380,9 +390,9 @@ function text(s, { labels }) {
   const body = `
   <div class="page text-page">
     ${heading(s)}
-    ${when(s.lead, `<p class="lead">${esc(s.lead)}</p>`)}
+    ${when(s.lead, `<p class="lead">${prose(s.lead)}</p>`)}
     ${paragraphs(s.text, 'copy')}
-    ${when(s.items?.length, `<ul class="text-list">${list(s.items, (it) => (typeof it === 'string' ? `<li>${esc(it)}</li>` : `<li><b>${esc(it.title)}</b> ${esc(it.text)}${when(href(it.url), ` <a class="text-link" href="${href(it.url)}">${esc(it.linkLabel || labels.links.more)}</a>`)}</li>`))}</ul>`)}
+    ${when(s.items?.length, `<ul class="text-list">${list(s.items, (it) => (typeof it === 'string' ? `<li>${esc(it)}</li>` : `<li><b>${esc(it.title)}</b> ${esc(it.text)}${when(href(it.url), ` <a class="text-link" ${goes(it.url)}>${esc(it.linkLabel || labels.links.more)}</a>`)}</li>`))}</ul>`)}
     ${when(action, `<p>${action}</p>`)}
   </div>
   <div class="props" aria-hidden="true">${prop(art.scallop('pink', 'data-seat="ellipse .7 .7"'), 92, 24, 18, 0.9, { attrs: 'data-lift' })}</div>`;
@@ -433,7 +443,7 @@ function sea(s, { social, homeId, labels }) {
     <a class="adrift driftwood way-back" href="#${esc(homeId)}">${driftwood('second')}<span class="driftwood-words engraved">${FEET}<span>${esc(links.home)}</span></span></a>
     <canvas class="wash" data-wash aria-hidden="true"></canvas>
   </footer>`;
-  return { html: wrap(s, body, { path: '.974 0, .976 .25, .968 .5, .93 .72, .89 .9, .87 1.01', small: '.94 0, .955 .5, .945 .82, .9 .95, .84 1', attrs: 'data-sea' }), afloat };
+  return { html: wrap(s, body, { path: '.974 0, .976 .25, .972 .5, .955 .72, .92 .9, .89 1.01', small: '.94 0, .955 .5, .945 .82, .9 .95, .84 1', attrs: 'data-sea' }), afloat };
 }
 
 export const sections = { hero, about, treasure, skills, background, projects, journey, gallery, blog, words, sandpad, text, sea };

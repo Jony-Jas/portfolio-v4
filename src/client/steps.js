@@ -41,29 +41,38 @@ export function createSteps(stage, tide) {
   const landing = [];
   const lifting = new Set();
 
+  /** Where two sections meet. `from` is where the last one ends and `to` where the next one begins, whichever that is. */
+  function meet(from, to, before, s) {
+    const end = clamp(Math.min(before, to), Math.max(before, to), from); // no detour
+    const way = to - end;
+    if (Math.abs(way) < beach.w * 0.16) return [[end + way / 2, s.y]];
+    // It changes sides on the bare sand between the two, so it never runs through a heading.
+    const bare = Math.min(64, parseFloat(getComputedStyle(s.el).paddingTop) * 0.55);
+    const turn = Math.sign(way) * Math.min(110, Math.abs(way) * 0.3);
+    return [[end, s.y - bare], [end + turn, s.y - bare * 0.65], [to - turn, s.y + bare * 0.65], [to, s.y + bare]];
+  }
+
   function place() {
     const small = stage.small();
     size = small ? 50 : 84;
     const wide = small ? 9 : 16;
     const points = [];
     for (const s of tide.plan.sections) {
-      const path = (small && s.el.dataset.pathSmall) || s.el.dataset.path;
+      const edge = small || getComputedStyle(s.el).getPropertyValue('--trail').trim() === 'edge';
+      const path = (edge && s.el.dataset.pathSmall) || s.el.dataset.path;
       if (!path) continue;
       // At the sea the route is measured to the waterline, not to the end of the section.
       const length = s === tide.plan.sea ? s.h - beach.h * SEA(small) : s.h;
-      for (const pair of path.split(',')) {
+      const own = path.split(',').map((pair) => {
         const [across, down] = pair.trim().split(/\s+/);
         const x = Number(across);
         const y = down.endsWith('px') ? parseFloat(down) / length : Number(down);
         // On a tablet held upright the prints stay as close to the edge as on a phone.
         const near = small ? Math.min(beach.w, 480) : beach.w;
-        const point = [x > 0.5 ? beach.w - (1 - x) * near : x * near, s.y + y * length];
-        const last = points.at(-1);
-        // Where two sections meet, their ends become one point.
-        if (last && Math.hypot(point[0] - last[0], point[1] - last[1]) < 90) last[0] = (last[0] + point[0]) / 2;
-        else if (last && Math.abs(point[1] - last[1]) < 60) last[0] = (last[0] + point[0]) / 2;
-        else points.push(point);
-      }
+        return [x > 0.5 ? beach.w - (1 - x) * near : x * near, s.y + y * length];
+      });
+      if (points.length > 1) points.push(...meet(points.pop()[0], own.shift()[0], points.at(-1)[0], s));
+      points.push(...own);
     }
     prints = points.length > 1 && config.footprints ? walkAlong(points, small ? 58 : 92) : [];
     prints.forEach((p, i) => {

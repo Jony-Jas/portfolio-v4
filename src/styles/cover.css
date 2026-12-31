@@ -17,7 +17,7 @@
 /* The name stays on one line, however long it is. */
 .hero-words { container-type: inline-size; }
 .hero-name .hand-line, .hero-hello .hand-line { flex-wrap: nowrap; font-size: min(1em, 99cqi / var(--line)); }
-.hero-intro { max-width: 25em; margin-top: calc(1.5 * var(--u)); font-size: max(17px, 1.6 * var(--u)); line-height: 1.4; font-weight: var(--weight-text); }
+.hero-intro { max-width: 25em; margin-top: calc(1.5 * var(--u)); font-size: max(17px, 1.6 * var(--u)); line-height: 1.4; font-weight: var(--weight-text); text-wrap: balance; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) calc(2.2 * var(--u)); margin-top: calc(2 * var(--u)); }
 
 .hero-portrait { position: absolute; left: calc(var(--edge) + 54.4 * var(--u)); top: calc(9.6 * var(--u) + 0.3 * var(--extra)); width: calc(36.5 * var(--u)); aspect-ratio: 1; }

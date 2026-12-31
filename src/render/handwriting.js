@@ -106,7 +106,7 @@ function lean(d, hair = 6) {
       else for (const t of [0.25, 0.5, 0.75, 1]) p.push([0, 1].map((k) => (1 - t) ** 3 * last[k] + 3 * (1 - t) ** 2 * t * v[k] + 3 * (1 - t) * t * t * v[2 + k] + t ** 3 * v[4 + k]));
     }
     const [x, y] = [0, 1].map((k) => [Math.min(...p.map((v) => v[k])), Math.max(...p.map((v) => v[k]))]);
-    if (x[1] - x[0] < 60 && y[1] - y[0] < 60) return `M${Math.round((x[0] + x[1]) / 2 - 38)} ${Math.round((y[0] + y[1]) / 2 - 16)}l38-38 38 38-38 38z`;
+    if (x[1] - x[0] < 60 && y[1] - y[0] < 60) return `M${Math.round((x[0] + x[1]) / 2 - 26)} ${Math.round((y[0] + y[1]) / 2 - 18)}l44-44 44 44-44 44z`;
     const q = straight(p).map((point) => point.map(Math.round));
     return `M${q[0].join(' ')}l${q.slice(1).map(([x, y], i) => [x - q[i][0], y - q[i][1]].join(' ')).join(' ')}`.replace(/ -/g, '-');
   }).join('');
@@ -117,7 +117,7 @@ export function jot(text) {
   const font = usual === 'script' ? 'tech' : usual; // joined letters are hard to read when they are small
   if (unknownLetters(text, font).length) return '';
   const f = hand(font);
-  const draw = (w) => word(w, f, font === 'tech' ? 14 : 0, 70).svg.replace(/ d="([^"]+)"/, (_, d) => ` d="${lean(d)}"`);
+  const draw = (w) => word(w, f, font === 'tech' ? 14 : 0, 105).svg.replace(/ d="([^"]+)"/, (_, d) => ` d="${lean(d)}"`);
   // A long address may break after a slash, a dot or a dash.
   const parts = (w) => (w.length > 16 && w.match(/[^/._@-]+[/._@-]*|[/._@-]+/g)) || [w];
   return clean(text).split(/\s+/).filter(Boolean).map((w) => parts(w).map((part, i, all) => (i < all.length - 1 ? draw(part).replace('class="hand"', 'class="hand is-part"') : draw(part))).join('')).join('');

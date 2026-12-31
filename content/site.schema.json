@@ -636,6 +636,11 @@
                   "type": "string",
                   "description": "The words printed on the big postcard."
                 },
+                "showFirst": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "How many achievements are shown. The first ones in the list are shown, the others wait here and stay off the page. Leave it out to show all of them."
+                },
                 "image": {
                   "type": "string",
                   "description": "Your own picture for the postcard, like \"/photos/desk.jpg\"."
@@ -2159,6 +2164,10 @@
             "heart": {
               "type": "string",
               "default": "love by"
+            },
+            "newTab": {
+              "type": "string",
+              "default": "Opens in a new tab"
             }
           }
         }

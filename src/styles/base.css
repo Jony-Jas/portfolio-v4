@@ -61,7 +61,7 @@ html.lenis { height: auto; }
 .heading .hand-line, .signature .hand-line { font-size: min(1em, 99cqi / var(--longest), max(0.78em, 99cqi / var(--line))); }
 .heading.is-centred .hand-line { justify-content: center; }
 .intro { font-size: var(--text-l); line-height: 1.4; color: var(--ink); max-width: 34ch; margin-top: var(--space-md); }
-.lead { font-size: var(--text-lead); line-height: 1.22; font-weight: var(--weight-strong); font-stretch: 96%; letter-spacing: -0.012em; max-width: 27ch; text-wrap: pretty; }
+.lead { font-size: var(--text-lead); line-height: 1.22; font-weight: var(--weight-strong); font-stretch: 96%; letter-spacing: -0.012em; max-width: 27ch; text-wrap: balance; }
 .copy { font-size: var(--text-l); line-height: 1.5; max-width: 46ch; margin-top: var(--space-lg); }
 .split-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-xs) var(--space-2xl); }
 .split-head .intro { padding-bottom: 0.7em; }
