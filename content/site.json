@@ -104,7 +104,7 @@
           "title": "Experience",
           "text": "Where I have worked so far.",
           "output": [
-            ["Flipkart (Cleartrip)", "Software Development Engineer 1, since 2026"],
+            ["Flipkart", "Software Development Engineer 1, since 2026"],
             ["Applied Materials", "Software Engineer, 2024 to 2026"],
             ["Solar Secure", "Full stack intern, 2022"]
           ]
@@ -212,7 +212,7 @@
         { "when": "2020", "title": "Started my ECE degree", "text": "Circuits by day, code by night." },
         { "when": "2022", "title": "First internship", "text": "Full stack at Solar Secure Solutions, with React, Node.js and PayPal payments." },
         { "when": "2024", "title": "Applied Materials, Chennai", "text": "Intern first, then software engineer. Four projects built on the Angular framework I designed." },
-        { "when": "2026", "title": "Flipkart (Cleartrip), Bengaluru", "text": "The service that looks after a trip once it is booked, and a destination search that answers in 15 ms." },
+        { "when": "2026", "title": "Flipkart, Bengaluru", "text": "The service that looks after a trip once it is booked, and a destination search that answers in 15 ms." },
         { "when": "Someday", "title": "The sea", "text": "Keep walking, it is close." }
       ]
     },
