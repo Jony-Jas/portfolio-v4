@@ -162,7 +162,7 @@ The snorkel in the lifebuoy is drawn in [src/render/art/logo.js](src/render/art/
 | `app/` | Square app icons, 180 to 1024 pixels, and one for Android that may be cut to any shape |
 | `social/` | A profile picture on sand |
 
-The browser tab uses `public/favicon.svg` and `favicon.ico`, phones use `public/apple-touch-icon.png`.
+The browser tab uses `public/favicon.svg` and `favicon.ico`, phones use `public/apple-touch-icon.png`. `public/favicon.png` is for Google, which asks for more than 48 pixels. Google keeps its own copy of the icon, so a new one can take a few weeks to show up in search results.
 
 ## The beach
 
